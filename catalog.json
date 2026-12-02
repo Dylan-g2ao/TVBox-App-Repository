@@ -1,0 +1,77 @@
+[
+  {
+    "id": "ai-daf67084-1750-4828-b8d7-ccfb73689651",
+    "version": "1.0.0",
+    "name": "✊ 石头剪刀布 · 双人对战"
+  },
+  {
+    "id": "ai-cd2248d7-826d-4afa-9dd0-0041ead69f9c",
+    "version": "1.0.0",
+    "name": "追击 · 射击对决"
+  },
+  {
+    "id": "ai-becb5a36-cfe2-468f-a6d1-26621a7b2d34",
+    "version": "1.0.0",
+    "name": "双人五子棋"
+  },
+  {
+    "id": "ai-a5dd60f2-852a-4bca-8172-2ff41f7c0fdc",
+    "version": "1.0.0",
+    "name": "五子棋 · 双人对战"
+  },
+  {
+    "id": "ai-a243fdc7-d9a2-4460-81e3-0a7a63466119",
+    "version": "1.0.0",
+    "name": "枪斗追击 · 单人射击"
+  },
+  {
+    "id": "ai-6b6e20aa-9f79-495f-9280-50ee7ffb347b",
+    "version": "1.0.0",
+    "name": "双人五子棋 · 电视版"
+  },
+  {
+    "id": "ai-3cda51a7-b88c-4dc5-8449-85cc8ee5d1de",
+    "version": "1.0.0",
+    "name": "五子棋 · 双人对弈"
+  },
+  {
+    "id": "ai-2ef862d3-2c0b-4535-970a-6508ce635485",
+    "version": "1.0.0",
+    "name": "双人五子棋 · 电视遥控版"
+  },
+  {
+    "id": "ai-0fbc0a1e-1231-4bb9-9f16-09b81db51543",
+    "version": "1.0.0",
+    "name": "枪战 · 追击与躲避"
+  },
+  {
+    "id": "ai-0ba3a5a0-387c-479a-af22-c266ce1e2d0c",
+    "version": "1.0.0",
+    "name": "双人五子棋 · 电视版"
+  },
+  {
+    "id": "ai-08a7f5eb-055f-4eb9-89b5-3336ab154fa9",
+    "version": "1.0.0",
+    "name": "石头剪刀布 · 双人对战"
+  },
+  {
+    "id": "fruit-ninja",
+    "version": "1.1.0",
+    "name": "Fruit Ninja v1.1.0"
+  },
+  {
+    "id": "expense-tracker",
+    "version": "1.1.0",
+    "name": "expense-tracker-v1.1.0"
+  },
+  {
+    "id": "expense-tracker",
+    "version": "1.0.0",
+    "name": "Expense Tracker v1.0.0"
+  },
+  {
+    "id": "ai-07a294c3-da48-4304-8ff8-ff3aecb95172",
+    "version": "1.0.0",
+    "name": "A追击B · 枪战"
+  }
+]

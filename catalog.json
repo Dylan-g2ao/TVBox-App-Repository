@@ -10,9 +10,19 @@
     "name": "追击 · 射击对决"
   },
   {
+    "id": "ai-cb9c3895-41c8-417d-bc8b-0df59f990c1f",
+    "version": "1.0.0",
+    "name": "8 · 电视遥控器"
+  },
+  {
     "id": "ai-becb5a36-cfe2-468f-a6d1-26621a7b2d34",
     "version": "1.0.0",
     "name": "双人五子棋"
+  },
+  {
+    "id": "ai-b8c80087-7c21-4a4f-852d-11f83879eac4",
+    "version": "1.0.0",
+    "name": "双人 · 石头剪刀布"
   },
   {
     "id": "ai-a5dd60f2-852a-4bca-8172-2ff41f7c0fdc",
@@ -53,11 +63,6 @@
     "id": "ai-08a7f5eb-055f-4eb9-89b5-3336ab154fa9",
     "version": "1.0.0",
     "name": "石头剪刀布 · 双人对战"
-  },
-  {
-    "id": "ai-cb9c3895-41c8-417d-bc8b-0df59f990c1f",
-    "version": "1.0.0",
-    "name": "8 · 电视遥控器"
   },
   {
     "id": "fruit-ninja",

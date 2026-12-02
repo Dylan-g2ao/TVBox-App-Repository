@@ -55,6 +55,11 @@
     "name": "石头剪刀布 · 双人对战"
   },
   {
+    "id": "ai-cb9c3895-41c8-417d-bc8b-0df59f990c1f",
+    "version": "1.0.0",
+    "name": "8 · 电视遥控器"
+  },
+  {
     "id": "fruit-ninja",
     "version": "1.1.0",
     "name": "Fruit Ninja v1.1.0"

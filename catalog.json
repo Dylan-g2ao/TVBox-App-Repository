@@ -1,5 +1,11 @@
 [
   {
+    "id": "ai-5e1a0a71-ca57-472c-bf7a-6c0e6186962e",
+    "version": "1.0.0",
+    "name": "双人五子棋",
+    "publishedAt": "2026-12-03T01:40:42Z"
+  },
+  {
     "id": "ai-619fe5c9-eeb7-4b63-8d36-6f86a04a7bc3",
     "version": "1.0.0",
     "name": "打地鼠 · 电视遥控版",

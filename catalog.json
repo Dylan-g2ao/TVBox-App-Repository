@@ -1,5 +1,11 @@
 [
   {
+    "id": "ai-c6a9d602-8b42-4dd1-b756-1cf237aba0d5",
+    "version": "1.0.0",
+    "name": "围棋",
+    "publishedAt": "2026-12-03T09:34:39Z"
+  },
+  {
     "id": "ai-b663729d-e8ac-4d10-93f3-68a1d96bf8f1",
     "version": "1.0.0",
     "name": "五子棋",

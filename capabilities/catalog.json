@@ -2,6 +2,27 @@
   "schemaVersion": 1,
   "capabilities": [
     {
+      "id": "media.camera",
+      "version": 1,
+      "name": "摄像头视频输入",
+      "bridge": "TVBoxCamera",
+      "instructions": "media.camera v1 适用于实时预览、拍照或读取原始画面。只在用户要求时启用。用户点击开始后检查 window.TVBoxCamera，调用 const stream = await TVBoxCamera.start() 获取只有视频轨道的 MediaStream。需要分辨率时可传标准视频约束，如 TVBoxCamera.start({width:{ideal:640},height:{ideal:480}})。Runtime 提示用户授权。\n将 stream 赋给静音、playsinline 的 video.srcObject，再 await video.play()。画面就绪后可通过 canvas.drawImage(video, ...) 拍照。停止按钮调用 TVBoxCamera.stop() 并清除 video.srcObject。捕获异常并提供重新授权、连接摄像头和遥控器操作提示。若只需要手部坐标，优先使用已安装的手部关键点接口，避免两个功能争用同一摄像头。"
+    },
+    {
+      "id": "media.microphone",
+      "version": 1,
+      "name": "麦克风音频输入",
+      "bridge": "TVBoxMicrophone",
+      "instructions": "media.microphone v1 用于录音和音量分析。用户点击后检查 window.TVBoxMicrophone，调用 const stream = await TVBoxMicrophone.start()，获得只有音频轨道的 MediaStream。可传标准音频约束，如 {echoCancellation:true}。Runtime 提示用户授权。此接口返回音频，语音转文字需要单独的识别能力。\n录音前检查 window.MediaRecorder，使用 new MediaRecorder(stream) 让 WebView 选择格式，收集 dataavailable 事件的非空 data，在 stop 事件中用实际 recorder.mimeType 合并 Blob。在停止按钮中先调用 recorder.stop() 再调用 TVBoxMicrophone.stop()。测量音量时可用 AudioContext 的 AnalyserNode，避免将麦克风直连扬声器导致啸叫。处理拒绝授权、设备不可用和退出页面，提供重试按钮。"
+    },
+    {
+      "id": "media.speaker",
+      "version": 1,
+      "name": "扬声器音频播放",
+      "bridge": "TVBoxSpeaker",
+      "instructions": "media.speaker v1 用于播放提示音、应用内声音或录音。用户点击后检查 window.TVBoxSpeaker，调用 await TVBoxSpeaker.play(src)。src 可以是应用包内实际存在的音频相对路径、受支持格式的音频 data URL，或用 URL.createObjectURL(blob) 创建的录音 URL。单文件生成的应用需自带音频数据，避免引用不存在的文件。\nplay 的 Promise 在开始播放时完成，新一次 play 替换上一段声音，TVBoxSpeaker.stop() 立即停止。音频输出跟随系统路由和媒体音量。处理播放失败，提供可见反馈和重试。退出或替换录音时停止播放再释放 Blob URL。此接口用于音频播放，文字播报需要单独的语音合成能力。"
+    },
+    {
       "id": "vision.hand-landmarks",
       "version": 1,
       "name": "手部关键点跟踪",

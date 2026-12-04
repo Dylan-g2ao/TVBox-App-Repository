@@ -28,8 +28,9 @@ class CapabilityRegistry(
     web: WebView,
     lifecycle: Lifecycle,
     private val capabilities: List<RuntimeCapability>,
+    documentCapabilities: List<CapabilityDescriptor> = emptyList(),
 ) {
-    private val descriptors = capabilities.map { it.descriptor }
+    private val descriptors = capabilities.map { it.descriptor } + documentCapabilities
     private val supportsBridge = WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)
 
     init {
@@ -49,11 +50,10 @@ class CapabilityRegistry(
                 }
             }
             val catalog = JSONArray()
-            for (capability in capabilities) {
-                val spec = capability.descriptor
+            for (spec in descriptors) {
                 catalog.put(JSONObject().put("id", spec.id).put("version", spec.version).put("bridge", spec.bridge))
-                register(spec.bridge, capability::onCommand)
             }
+            capabilities.forEach { register(it.descriptor.bridge, it::onCommand) }
             val listing = JSONObject().put("type", "capabilities").put("capabilities", catalog).toString()
             register(catalogBridge) { command, sender ->
                 if (command == "list") sender.postMessage(listing)

@@ -6,11 +6,15 @@ Runtime 随 APK 安装原生能力。多个 HTML 应用共享设备上的模型�
 
 | 能力 ID | 主版本 | HTML 桥接对象 | 输出 |
 | --- | --- | --- | --- |
+| [media.camera](media.camera/) | [1](media.camera/contracts/v1.md) | `window.TVBoxCamera` | 视频 MediaStream，可预览、拍照 |
+| [media.microphone](media.microphone/) | [1](media.microphone/contracts/v1.md) | `window.TVBoxMicrophone` | 音频 MediaStream，可录音、测量音量 |
+| [media.speaker](media.speaker/) | [1](media.speaker/contracts/v1.md) | `window.TVBoxSpeaker` | 播放或停止音频，输出跟随系统路由 |
 | [vision.hand-landmarks](vision.hand-landmarks/) | [1](vision.hand-landmarks/contracts/v1.md) | `window.TVBoxHand` | 单手的 21 个归一化二维关键点、单调时间戳。无手时点数组为空。 |
 
 | 位置 | 内容 |
 | --- | --- |
 | [core/](core/) | 多项能力共用的注册表、生命周期接口和控件样式 |
+| [media/](media/) | 三项媒体能力共用的 Android 模块，包括 WebView 接口和相机、麦克风授权。各自描述文件的 `androidModule` 指向此目录 |
 | [modules.settings.gradle.kts](modules.settings.gradle.kts) | Gradle 模块路径和模型仓库配置 |
 | [HandAnalyzer.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandAnalyzer.kt) | 对摄像头帧运行 MediaPipe，输出手部关键点 |
 | [HandTrackingCapability.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandTrackingCapability.kt) | 向 HTML 应用提供 `TVBoxHand`，处理相机授权、启停与事件回传 |
@@ -39,6 +43,8 @@ if (registry) {
 上例中的 `enableHandControls` 由 HTML 页面实现，用于启用启动按钮。用户点击后，页面订阅 `onmessage` 并发送 `start`，Runtime 显示原生授权按钮。页面用 `stop` 停止采集。离开页面或应用进入后台时，Runtime 统一调用已注册能力的 `reset()`。
 
 ### 增加能力
+
+媒体接口需要 WebView 支持启动时注入脚本和能力发现。安装接口后，设备未接入或未授权时，采集仍可能失败。用户返回首页即释放页面；使用过采集的页面在 Runtime 进入后台时卸载，回到前台后重新打开。应用可将要恢复的进度保存到本地存储。
 
 1. 在 `capabilities/<能力ID>/` 创建 Android Library 模块，依赖 `:capabilities:core`。实现 `RuntimeCapability`，提供 ID、主版本、桥接对象名、命令处理和资源释放。模块管理自己的权限、依赖和模型，可选提供原生预览页。
 2. 在本目录的 `modules.settings.gradle.kts` 中登记模块，在 Android app 的 Gradle 依赖中加入模块，在 `MainActivity` 注册实例。用户从需要该能力的 HTML 应用中启动识别。

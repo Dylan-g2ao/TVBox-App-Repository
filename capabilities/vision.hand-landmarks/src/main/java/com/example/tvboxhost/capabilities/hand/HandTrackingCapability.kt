@@ -68,6 +68,7 @@ class HandTrackingCapability(
                 reply = sender
                 toggle.setText(R.string.hand_enable)
                 toggle.visibility = View.VISIBLE
+                toggle.requestFocus()
                 status("awaiting")
             }
             "stop" -> if (sender === reply) reset()
@@ -132,7 +133,9 @@ class HandTrackingCapability(
     }
 
     private fun status(state: String) {
-        reply?.postMessage(JSONObject().put("type", "status").put("state", state).toString())
+        // Previously generated apps read "status"; new apps use the canonical "state" field.
+        val message = JSONObject().put("type", "status").put("state", state).put("status", state)
+        reply?.postMessage(message.toString())
     }
 
     override fun reset() = reset("stopped")

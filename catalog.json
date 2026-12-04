@@ -1,29 +1,5 @@
 [
   {
-    "id": "ai-c6a9d602-8b42-4dd1-b756-1cf237aba0d5",
-    "version": "1.0.0",
-    "name": "围棋",
-    "publishedAt": "2026-12-03T09:34:39Z"
-  },
-  {
-    "id": "ai-b663729d-e8ac-4d10-93f3-68a1d96bf8f1",
-    "version": "1.0.0",
-    "name": "五子棋",
-    "publishedAt": "2026-12-03T02:17:58Z"
-  },
-  {
-    "id": "ai-5e1a0a71-ca57-472c-bf7a-6c0e6186962e",
-    "version": "1.0.0",
-    "name": "双人五子棋",
-    "publishedAt": "2026-12-03T01:40:42Z"
-  },
-  {
-    "id": "ai-619fe5c9-eeb7-4b63-8d36-6f86a04a7bc3",
-    "version": "1.0.0",
-    "name": "打地鼠 · 电视遥控版",
-    "publishedAt": "2026-12-02T10:38:22Z"
-  },
-  {
     "id": "fruit-ninja",
     "version": "1.1.0",
     "name": "Fruit Ninja v1.1.0",

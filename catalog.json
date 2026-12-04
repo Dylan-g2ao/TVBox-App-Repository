@@ -1,5 +1,11 @@
 [
   {
+    "id": "ai-ad374335-51b0-4d7b-8e34-253b2dd8fcd0",
+    "version": "1.0.0",
+    "name": "双人五子棋",
+    "publishedAt": "2026-12-04T01:14:07Z"
+  },
+  {
     "id": "fruit-ninja",
     "version": "1.1.0",
     "name": "Fruit Ninja v1.1.0",

@@ -23,6 +23,27 @@
       "instructions": "media.speaker v1 用于播放提示音、应用内声音或录音。用户点击后检查 window.TVBoxSpeaker，调用 await TVBoxSpeaker.play(src)。src 可以是应用包内实际存在的音频相对路径、受支持格式的音频 data URL，或用 URL.createObjectURL(blob) 创建的录音 URL。单文件生成的应用需自带音频数据，避免引用不存在的文件。\nplay 的 Promise 在开始播放时完成，新一次 play 替换上一段声音，TVBoxSpeaker.stop() 立即停止。音频输出跟随系统路由和媒体音量。处理播放失败，提供可见反馈和重试。退出或替换录音时停止播放再释放 Blob URL。此接口用于音频播放，文字播报需要单独的语音合成能力。"
     },
     {
+      "id": "speech.recognition",
+      "version": 1,
+      "name": "中文语音转文字",
+      "bridge": "TVBoxSpeech",
+      "instructions": "speech.recognition v1 将用户说的一句话转为文字。用户按下“语音指令”时检查 window.TVBoxSpeech，然后在 try/catch 内调用 const text = await TVBoxSpeech.recognize()。返回值是非空字符串，直接显示原文并解析口令。系统弹出中文识别窗口，结束后回到应用。每次只发起一个请求。用户取消、未识别或系统无语音服务时 Promise 拒绝，通过 error.message 显示原因并允许重试。"
+    },
+    {
+      "id": "speech.synthesis",
+      "version": 1,
+      "name": "中文文字转语音",
+      "bridge": "TVBoxTTS",
+      "instructions": "speech.synthesis v1 用系统中文语音引擎朗读动态文字。检查 window.TVBoxTTS 后，在 try/catch 内调用 await TVBoxTTS.speak(\"训练完成\")。Promise 在整句播报结束时完成。await TVBoxTTS.stop() 可打断，下一条播报也会替换上一条。引擎缺失、中文语音包缺失或被打断时，通过 error.message 显示原因。TVBoxSpeaker.play 只接收音频资源地址。"
+    },
+    {
+      "id": "storage.app",
+      "version": 1,
+      "name": "应用独立存储",
+      "bridge": "TVBoxAppStorage",
+      "instructions": "storage.app v1 按 Runtime 分配的应用 ID 保存本机数据，预览与保存后的同一应用共用记录。检查 window.TVBoxAppStorage。方法都是 Promise。用 await TVBoxAppStorage.set(\"records\", JSON.stringify(records)) 写入，const raw = await TVBoxAppStorage.get(\"records\") 读取，键不存在返回 null，可用 JSON.parse(raw) 还原。用 await TVBoxAppStorage.remove(\"records\") 删除。键为 1 至 128 个字符的非空白字符串，值为最多 65536 个字符的字符串，整个应用上限 524288 个字符（含键）。捕获错误并显示保存失败。"
+    },
+    {
       "id": "vision.hand-landmarks",
       "version": 1,
       "name": "手部关键点跟踪",

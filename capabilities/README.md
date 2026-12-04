@@ -9,6 +9,9 @@ Runtime 随 APK 安装原生能力。多个 HTML 应用共享设备上的模型�
 | [media.camera](media.camera/) | [1](media.camera/contracts/v1.md) | `window.TVBoxCamera` | 视频 MediaStream，可预览、拍照 |
 | [media.microphone](media.microphone/) | [1](media.microphone/contracts/v1.md) | `window.TVBoxMicrophone` | 音频 MediaStream，可录音、测量音量 |
 | [media.speaker](media.speaker/) | [1](media.speaker/contracts/v1.md) | `window.TVBoxSpeaker` | 播放或停止音频，输出跟随系统路由 |
+| [speech.recognition](speech.recognition/) | [1](speech.recognition/contracts/v1.md) | `window.TVBoxSpeech` | 一次系统中文识别返回一段文字 |
+| [speech.synthesis](speech.synthesis/) | [1](speech.synthesis/contracts/v1.md) | `window.TVBoxTTS` | 中文播报、停止、播报完成回执 |
+| [storage.app](storage.app/) | [1](storage.app/contracts/v1.md) | `window.TVBoxAppStorage` | 按应用 ID 保存和读取字符串 |
 | [vision.hand-landmarks](vision.hand-landmarks/) | [1](vision.hand-landmarks/contracts/v1.md) | `window.TVBoxHand` | 单手的 21 个归一化二维关键点、单调时间戳。无手时点数组为空。 |
 
 | 位置 | 内容 |

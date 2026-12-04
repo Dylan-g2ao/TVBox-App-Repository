@@ -1,10 +1,11 @@
 val capabilityRoot = settingsDir.resolve("../capabilities").canonicalFile
 
-include(":capabilities:core", ":capabilities:hand", ":capabilities:media")
+include(":capabilities:core", ":capabilities:hand", ":capabilities:media", ":capabilities:platform")
 project(":capabilities").projectDir = capabilityRoot
 project(":capabilities:core").projectDir = capabilityRoot.resolve("core")
 project(":capabilities:hand").projectDir = capabilityRoot.resolve("vision.hand-landmarks")
 project(":capabilities:media").projectDir = capabilityRoot.resolve("media")
+project(":capabilities:platform").projectDir = capabilityRoot.resolve("platform")
 
 dependencyResolutionManagement.repositories {
     exclusiveContent {

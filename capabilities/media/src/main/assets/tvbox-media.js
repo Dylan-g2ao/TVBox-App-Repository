@@ -19,6 +19,10 @@
             if (document.hidden || !navigator.mediaDevices?.getUserMedia) {
                 return Promise.reject(new DOMException("Capture unavailable", "NotAllowedError"));
             }
+            if (kind === "video" && (constraints === true || (constraints && typeof constraints === "object" &&
+                constraints.facingMode === undefined && constraints.deviceId === undefined))) {
+                constraints = {...constraints, facingMode: {ideal: "environment"}};
+            }
             const current = ++session;
             pending = navigator.mediaDevices.getUserMedia({[kind]: constraints}).then(result => {
                 if (current !== session || document.hidden) {

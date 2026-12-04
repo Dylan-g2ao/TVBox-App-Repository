@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hand_title">手部跟踪</string>
+    <string name="hand_enable">启用手部识别</string>
+    <string name="hand_disable">停止手部识别</string>
+    <string name="hand_opening">正在打开摄像头…</string>
+    <string name="hand_permission">需要相机权限才能预览。请在应用设置中允许使用相机。</string>
+    <string name="hand_no_camera">未找到可用摄像头</string>
+    <string name="hand_camera_error">摄像头启动失败，请检查设备后重新进入。</string>
+    <string name="hand_waiting">请将一只手伸入画面</string>
+    <string name="hand_tracking">正在跟踪手部</string>
+    <string name="hand_error">手部识别暂不可用，请返回后重试。</string>
+</resources>

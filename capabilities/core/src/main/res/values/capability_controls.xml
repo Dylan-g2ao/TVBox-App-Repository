@@ -1,0 +1,10 @@
+<resources>
+    <string name="runtime_back">← 返回</string>
+    <style name="RuntimeBackButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:backgroundTint">#303A5C</item>
+    </style>
+</resources>

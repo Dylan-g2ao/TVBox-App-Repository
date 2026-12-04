@@ -1,0 +1,52 @@
+# TVBox 原子能力库
+
+Runtime 随 APK 安装原生能力。多个 HTML 应用共享设备上的模型和推理实现。能力由稳定的 ID 和整数主版本标识，破坏现有 HTML 接口的变更需要新主版本。
+
+能力库发布在 [TVBox-App-Repository 的 capabilities 目录](https://github.com/Dylan-g2ao/TVBox-App-Repository/tree/main/capabilities)。每项能力占用一个以能力 ID 命名的子目录，其中包含 Android 实现、界面资源、模型依赖声明和 HTML 调用说明。发布索引为 `capabilities/catalog.json`，根目录的 `catalog.json` 继续用于云端应用。
+
+| 能力 ID | 主版本 | HTML 桥接对象 | 输出 |
+| --- | --- | --- | --- |
+| [vision.hand-landmarks](vision.hand-landmarks/) | [1](vision.hand-landmarks/contracts/v1.md) | `window.TVBoxHand` | 单手的 21 个归一化二维关键点、单调时间戳。无手时点数组为空。 |
+
+| 位置 | 内容 |
+| --- | --- |
+| [core/](core/) | 多项能力共用的注册表、生命周期接口和控件样式 |
+| [modules.settings.gradle.kts](modules.settings.gradle.kts) | Gradle 模块路径和模型仓库配置 |
+| [HandAnalyzer.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandAnalyzer.kt) | 对摄像头帧运行 MediaPipe，输出手部关键点 |
+| [HandTrackingCapability.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandTrackingCapability.kt) | 向 HTML 应用提供 `TVBoxHand`，处理相机授权、启停与事件回传 |
+| [HandPreviewActivity.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandPreviewActivity.kt) 和 [HandOverlay.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandOverlay.kt) | 运行原生预览并绘制手部骨架 |
+| [vision.hand-landmarks/build.gradle.kts](vision.hand-landmarks/build.gradle.kts) | 锁定模型版本，构建时将 `hand_landmarker.task` 打进 AAR |
+| [vision.hand-landmarks/contracts/](vision.hand-landmarks/contracts/) | 各主版本的接口说明。生成器按设备上报的 ID 和版本读取 |
+
+### HTML 如何发现能力
+
+Runtime 在本地应用页面注入 `window.TVBoxCapabilities`。发送 `list` 可以列出当前 WebView 注册的接口。列表表示接口已安装。摄像头是否接入、用户是否允许采集，由开始识别后的状态消息表示。
+
+```js
+const registry = window.TVBoxCapabilities
+if (registry) {
+  registry.onmessage = event => {
+    const { capabilities } = JSON.parse(event.data)
+    const hand = capabilities.find(c => c.id === "vision.hand-landmarks" && c.version === 1)
+    if (hand) enableHandControls(window[hand.bridge])
+  }
+  registry.postMessage("list")
+} else if (window.TVBoxHand) {
+  enableHandControls(window.TVBoxHand)
+}
+```
+
+上例中的 `enableHandControls` 由 HTML 页面实现，用于启用启动按钮。用户点击后，页面订阅 `onmessage` 并发送 `start`，Runtime 显示原生授权按钮。页面用 `stop` 停止采集。离开页面或应用进入后台时，Runtime 统一调用已注册能力的 `reset()`。
+
+### 增加能力
+
+1. 在 `capabilities/<能力ID>/` 创建 Android Library 模块，依赖 `:capabilities:core`。实现 `RuntimeCapability`，提供 ID、主版本、桥接对象名、命令处理和资源释放。模块管理自己的权限、依赖和模型，可选提供原生预览页。
+2. 在本目录的 `modules.settings.gradle.kts` 中登记模块，在 Android app 的 Gradle 依赖中加入模块，在 `MainActivity` 注册实例。用户从需要该能力的 HTML 应用中启动识别。
+3. 在模块的 `capability.json` 中填写显示名 `name` 和桥接对象名 `bridge`。在 `contracts/v<主版本>.md` 写明使用场景、命令、事件字段和降级行为。
+4. 从 TVBoxProject 根目录运行 `py -3 cloud-backend/publish_capabilities.py`。脚本使用已有 GitHub Git 凭据或环境变量 `TVBOX_GITHUB_TOKEN`，把模块源码和索引一并提交到分发仓库的 `main`。脚本打印具体提交链接。分支发生写入冲突时，可以重新运行。
+
+后端通过 `GET /capabilities` 提供生成器使用的目录，按盒子上报的能力 ID 和主版本选取调用说明。旧客户端沿用可选手部接口。正常情况下每五分钟重新读取一次 GitHub；读取失败时优先用上次成功获取的目录，首次离线可用项目随附的调用说明。响应的 `source` 为 `github`、`github-cache`、`bundled` 或 `unavailable`。新增原生能力随新版 Runtime 安装，已生成应用的手部识别在盒子上执行。
+
+### 打包
+
+在 `android-host` 下运行 `.\gradlew.bat :capabilities:core:assembleDebug :capabilities:hand:assembleDebug :app:assembleDebug`。两个库各自的 AAR 位于模块的 `build/outputs/aar/` 下。手部 AAR 包含实现、预览资源和 `hand_landmarker.task`。在本仓库中，通过 Gradle 项目依赖接入可自动解析 core、CameraX 和 MediaPipe。向其他项目分发 AAR 时也要提供这些依赖，并在最终 APK 保持 `.task` 资源不压缩。

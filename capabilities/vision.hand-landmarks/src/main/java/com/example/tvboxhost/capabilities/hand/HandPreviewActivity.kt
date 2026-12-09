@@ -61,10 +61,8 @@ class HandPreviewActivity : AppCompatActivity() {
             if (isFinishing || isDestroyed) return@addListener
             try {
                 ready.get()
-                // Prefer the emulator's mapped rear webcam. A USB-only box may have no rear-facing lens.
-                val selector = listOf(CameraSelector.DEFAULT_BACK_CAMERA, CameraSelector.Builder().build())
-                    .firstOrNull { camera.hasCamera(it) }
-                if (selector == null) {
+                val selector = CameraSelector.Builder().build()
+                if (!camera.hasCamera(selector)) {
                     status.setText(R.string.hand_no_camera)
                     return@addListener
                 }

@@ -19,9 +19,13 @@
             if (document.hidden || !navigator.mediaDevices?.getUserMedia) {
                 return Promise.reject(new DOMException("Capture unavailable", "NotAllowedError"));
             }
-            if (kind === "video" && (constraints === true || (constraints && typeof constraints === "object" &&
-                constraints.facingMode === undefined && constraints.deviceId === undefined))) {
-                constraints = {...constraints, facingMode: {ideal: "environment"}};
+            if (kind === "video" && constraints && typeof constraints === "object") {
+                constraints = {...constraints};
+                // A saved lens preference must not exclude the box's only attached camera.
+                for (const key of ["facingMode", "deviceId"]) {
+                    const exact = constraints[key]?.exact;
+                    if (exact !== undefined) constraints[key] = {ideal: exact};
+                }
             }
             const current = ++session;
             pending = navigator.mediaDevices.getUserMedia({[kind]: constraints}).then(result => {

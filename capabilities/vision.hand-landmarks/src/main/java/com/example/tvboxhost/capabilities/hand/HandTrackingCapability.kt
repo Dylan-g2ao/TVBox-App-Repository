@@ -91,9 +91,7 @@ class HandTrackingCapability(
             if (session != current) return@addListener
             try {
                 val cameras = ready.get()
-                val selector = if (cameras.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)) {
-                    CameraSelector.DEFAULT_BACK_CAMERA
-                } else CameraSelector.Builder().build()
+                val selector = CameraSelector.Builder().build()
                 val frames = ImageAnalysis.Builder()
                     .setTargetRotation(web.display.rotation)
                     .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)

@@ -6,7 +6,7 @@
       "version": 1,
       "name": "摄像头视频输入",
       "bridge": "TVBoxCamera",
-      "instructions": "media.camera v1 适用于实时预览、拍照或读取原始画面。只在用户要求时启用。用户点击开始后检查 window.TVBoxCamera，调用 const stream = await TVBoxCamera.start() 获取只有视频轨道的 MediaStream。需要分辨率时可传标准视频约束，如 TVBoxCamera.start({width:{ideal:640},height:{ideal:480}})。Runtime 提示用户授权。\n默认优先使用后置摄像头，与手部跟踪的选镜策略一致。未提供后置摄像头时可使用其他可用设备。应用显式传入 facingMode 或 deviceId 时按该选择打开；切换摄像头前先调用 TVBoxCamera.stop()。\n将 stream 赋给静音、playsinline 的 video.srcObject，再 await video.play()。画面就绪后可通过 canvas.drawImage(video, ...) 拍照。停止按钮调用 TVBoxCamera.stop() 并清除 video.srcObject。捕获异常并提供重新授权、连接摄像头和遥控器操作提示。若只需要手部坐标，优先使用已安装的手部关键点接口，避免两个功能争用同一摄像头。"
+      "instructions": "media.camera v1 适用于实时预览、拍照或读取原始画面。只在用户要求时启用。用户点击开始后检查 window.TVBoxCamera，调用 const stream = await TVBoxCamera.start() 获取只有视频轨道的 MediaStream。需要分辨率时可传标准视频约束，如 TVBoxCamera.start({width:{ideal:640},height:{ideal:480}})。Runtime 提示用户授权。\n由系统从当前可用的视频输入中选取摄像头。盒子只接一台摄像头时，预览、手部跟踪和健身应用都使用这台设备。生成应用时省略 facingMode 和 deviceId，可传所需的分辨率或帧率。旧应用传入的镜头或设备选择仅作为偏好；连接或更换 USB 摄像头后，先调用 TVBoxCamera.stop() 再重新开始采集。\n将 stream 赋给静音、playsinline 的 video.srcObject，再 await video.play()。画面就绪后可通过 canvas.drawImage(video, ...) 拍照。停止按钮调用 TVBoxCamera.stop() 并清除 video.srcObject。捕获异常并提供重新授权、连接摄像头和遥控器操作提示。若只需要手部坐标，优先使用已安装的手部关键点接口，避免两个功能争用同一摄像头。"
     },
     {
       "id": "media.microphone",
@@ -48,7 +48,7 @@
       "version": 1,
       "name": "手部关键点跟踪",
       "bridge": "TVBoxHand",
-      "instructions": "vision.hand-landmarks v1 提供单手 21 点跟踪。仅在需求涉及手部交互时使用 window.TVBoxHand。\n提供开始按钮。先检查接口存在，设置 TVBoxHand.onmessage，再调用 TVBoxHand.postMessage('start')。\n在回调中用 const m = JSON.parse(event.data)。状态消息示例为 {\"type\":\"status\",\"state\":\"started\"}。用 m.type === 'status' 判断消息类型，再读取 m.state 判断状态。\n收到 awaiting 时提示用户按 Runtime 顶部的“启用手部识别”；收到 started 时立即显示“识别已启动，请将手放入镜头”，无需等待检测到手。收到 denied、unavailable 或 stopped 时分别提示权限被拒绝、摄像头不可用或识别已停止，清除跟踪状态并重新启用开始按钮。\nm.type 为 'frame' 时，m.points 是 21 个 [x,y] 或空数组。坐标归一化到 0~1，原点在正向图像左上角，x 向右、y 向下。0 为手腕，4/8/12/16/20 分别为拇指到小指的指尖，m.timeMs 为单调毫秒时间。\n可用 m.points[8] 控制食指光标，或按拇指和食指间距相对手掌尺寸判断捏合。空数组时清除光标与触发状态。结束时调用 TVBoxHand.postMessage('stop')。\n摄像头不可用时保留遥控器操作。此能力只返回单手关键点，不能返回视频帧、全身关节或动作指导分数。"
+      "instructions": "vision.hand-landmarks v1 提供单手 21 点跟踪。仅在需求涉及手部交互时使用 window.TVBoxHand。\n提供开始按钮。先检查接口存在，设置 TVBoxHand.onmessage，再调用 TVBoxHand.postMessage('start')。Runtime 自动打开系统识别到的摄像头，盒子接一台 USB 摄像头即可使用。\n在回调中用 const m = JSON.parse(event.data)。状态消息示例为 {\"type\":\"status\",\"state\":\"started\"}。用 m.type === 'status' 判断消息类型，再读取 m.state 判断状态。\n收到 awaiting 时提示用户按 Runtime 顶部的“启用手部识别”；收到 started 时立即显示“识别已启动，请将手放入镜头”，无需等待检测到手。收到 denied、unavailable 或 stopped 时分别提示权限被拒绝、摄像头不可用或识别已停止，清除跟踪状态并重新启用开始按钮。\nm.type 为 'frame' 时，m.points 是 21 个 [x,y] 或空数组。坐标归一化到 0~1，原点在正向图像左上角，x 向右、y 向下。0 为手腕，4/8/12/16/20 分别为拇指到小指的指尖，m.timeMs 为单调毫秒时间。\n可用 m.points[8] 控制食指光标，或按拇指和食指间距相对手掌尺寸判断捏合。空数组时清除光标与触发状态。结束时调用 TVBoxHand.postMessage('stop')。\n摄像头不可用时保留遥控器操作。此能力只返回单手关键点，不能返回视频帧、全身关节或动作指导分数。"
     },
     {
       "id": "vision.pose-landmarks",

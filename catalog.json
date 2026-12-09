@@ -1,5 +1,11 @@
 [
   {
+    "id": "ai-42cc8fe1-dcbd-4ed3-85ab-5db8a5b22445",
+    "version": "1.0.0",
+    "name": "daojishi",
+    "publishedAt": "2026-12-09T02:41:53Z"
+  },
+  {
     "id": "ai-497e8033-3b7a-41da-ba50-187fdac612f8",
     "version": "1.0.0",
     "name": "井字棋",

@@ -13,10 +13,14 @@ Runtime 随 APK 安装原生能力。多个 HTML 应用共享设备上的模型�
 | [speech.synthesis](speech.synthesis/) | [1](speech.synthesis/contracts/v1.md) | `window.TVBoxTTS` | 中文播报、停止、播报完成回执 |
 | [storage.app](storage.app/) | [1](storage.app/contracts/v1.md) | `window.TVBoxAppStorage` | 按应用 ID 保存和读取字符串 |
 | [vision.hand-landmarks](vision.hand-landmarks/) | [1](vision.hand-landmarks/contracts/v1.md) | `window.TVBoxHand` | 单手的 21 个归一化二维关键点、单调时间戳。无手时点数组为空。 |
+| [vision.pose-landmarks](vision.pose-landmarks/) | [1](vision.pose-landmarks/contracts/v1.md) | `window.TVBoxPose` | 分析已有预览或画布，返回单人 33 个二维关节坐标及置信度 |
+| [workout.timer](workout.timer/) | [1](workout.timer/contracts/v1.md) | `window.TVBoxTimer` | 正计时、倒计时、暂停和继续 |
+| [workout.repetitions](workout.repetitions/) | [1](workout.repetitions/contracts/v1.md) | `window.TVBoxReps` | 关节夹角与高低阈值动作计数，支持深蹲、弯举等屈伸动作 |
 
 | 位置 | 内容 |
 | --- | --- |
 | [core/](core/) | 多项能力共用的注册表、生命周期接口和控件样式 |
+| [fitness/](fitness/) | 三项健身能力共用的 Android 模块。ML Kit 基础版姿态模型随 APK 安装，计时和计数可以独立使用。宿主创建 FitnessCapabilities，向注册表传入 descriptors，在页面切换、进入后台和销毁时调用 reset()。 |
 | [media/](media/) | 三项媒体能力共用的 Android 模块，包括 WebView 接口和相机、麦克风授权。各自描述文件的 `androidModule` 指向此目录 |
 | [modules.settings.gradle.kts](modules.settings.gradle.kts) | Gradle 模块路径和模型仓库配置 |
 | [HandAnalyzer.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandAnalyzer.kt) | 对摄像头帧运行 MediaPipe，输出手部关键点 |

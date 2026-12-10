@@ -1,5 +1,11 @@
 [
   {
+    "id": "ai-00025562-3076-4afd-b6e2-bbfc7a9f16dd",
+    "version": "1.0.0",
+    "name": "石头剪刀布",
+    "publishedAt": "2026-12-10T07:15:52Z"
+  },
+  {
     "id": "ai-3e8939a2-2cf1-4be8-b4b4-080e4a930222",
     "version": "1.0.0",
     "name": "countdown timer",

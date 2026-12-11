@@ -1,5 +1,11 @@
 [
   {
+    "id": "ai-8af98b5e-34f7-4d53-b273-9fd384d6fb6b",
+    "version": "1.0.0",
+    "name": "石头",
+    "publishedAt": "2026-12-11T09:53:08Z"
+  },
+  {
     "id": "ai-6ca5966f-5ff9-409e-ae5d-47a683f392f4",
     "version": "1.0.0",
     "name": "手指切水果",

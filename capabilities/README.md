@@ -6,7 +6,7 @@ Runtime 随 APK 安装原生能力。多个 HTML 应用共享设备上的模型�
 
 | 能力 ID | 主版本 | HTML 桥接对象 | 输出 |
 | --- | --- | --- | --- |
-| [media.camera](media.camera/) | [1](media.camera/contracts/v1.md) | `window.TVBoxCamera` | 视频 MediaStream，可预览、拍照 |
+| [media.camera](media.camera/) | [1](media.camera/contracts/v1.md) | `window.TVBoxCamera` | 摄像头视频流、预览和拍照，预览可报告首帧、断流和设备断开 |
 | [media.microphone](media.microphone/) | [1](media.microphone/contracts/v1.md) | `window.TVBoxMicrophone` | 音频 MediaStream，可录音、测量音量 |
 | [media.speaker](media.speaker/) | [1](media.speaker/contracts/v1.md) | `window.TVBoxSpeaker` | 播放或停止音频，输出跟随系统路由 |
 | [speech.recognition](speech.recognition/) | [1](speech.recognition/contracts/v1.md) | `window.TVBoxSpeech` | 一次系统中文识别返回一段文字 |

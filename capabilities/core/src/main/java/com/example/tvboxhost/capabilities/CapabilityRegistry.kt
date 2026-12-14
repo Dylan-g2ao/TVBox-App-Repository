@@ -6,7 +6,6 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.Lifecycle
 import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebMessageCompat
-import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import org.json.JSONArray
@@ -19,6 +18,8 @@ data class CapabilityPreview(@param:StringRes val title: Int, val activity: Clas
 
 interface RuntimeCapability {
     val descriptor: CapabilityDescriptor
+    /** Document-only helpers backed by this bridge, installed on this WebView. */
+    val documentCapabilities: List<CapabilityDescriptor> get() = emptyList()
     val preview: CapabilityPreview? get() = null
     fun onCommand(command: String, sender: JavaScriptReplyProxy)
     fun reset()
@@ -30,7 +31,8 @@ class CapabilityRegistry(
     private val capabilities: List<RuntimeCapability>,
     documentCapabilities: List<CapabilityDescriptor> = emptyList(),
 ) {
-    private val descriptors = capabilities.map { it.descriptor } + documentCapabilities
+    private val descriptors = capabilities.map { it.descriptor } +
+        capabilities.flatMap { it.documentCapabilities } + documentCapabilities
     private val supportsBridge = WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)
 
     init {
@@ -40,9 +42,8 @@ class CapabilityRegistry(
         require(bridges.distinct().size == bridges.size) { "Duplicate WebView bridge" }
 
         if (supportsBridge) {
-            val origins = setOf("https://${WebViewAssetLoader.DEFAULT_DOMAIN}")
             fun register(name: String, handler: (String, JavaScriptReplyProxy) -> Unit) {
-                WebViewCompat.addWebMessageListener(web, name, origins) { _, message, _, mainFrame, sender ->
+                WebViewCompat.addWebMessageListener(web, name, RuntimeWebOrigins.bridgeOrigins) { _, message, _, mainFrame, sender ->
                     if (mainFrame && message.type == WebMessageCompat.TYPE_STRING && web.isShown &&
                         lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                         message.data?.let { handler(it, sender) }

@@ -34,12 +34,14 @@ android {
 
 dependencies {
     api(project(":capabilities:core"))
+    implementation(project(":capabilities:vision-core"))
     api(libs.androidx.appcompat)
     val cameraXVersion = "1.5.1"
     implementation("androidx.camera:camera-camera2:$cameraXVersion")
     implementation("androidx.camera:camera-lifecycle:$cameraXVersion")
     implementation("androidx.camera:camera-view:$cameraXVersion")
     implementation("com.google.mediapipe:tasks-vision:0.10.32")
+    testImplementation(libs.junit)
     add(handModel.name, "com.google.mediapipe.models:hand_landmarker:1@task")
 }
 

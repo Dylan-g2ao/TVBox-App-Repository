@@ -1,5 +1,8 @@
 <Button xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/btnWebHand"
     style="@style/RuntimeBackButton"
+    android:backgroundTint="@color/hand_control_tint"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
     android:text="@string/hand_enable"
     android:visibility="gone" />

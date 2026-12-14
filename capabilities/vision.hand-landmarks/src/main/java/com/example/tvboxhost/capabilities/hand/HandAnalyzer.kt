@@ -1,99 +1,111 @@
 package com.example.tvboxhost.capabilities.hand
 
+import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.Matrix
-import android.graphics.RectF
+import android.os.Build
 import android.util.Log
-import androidx.camera.core.ImageAnalysis
-import androidx.camera.core.ImageProxy
+import com.example.tvboxhost.capabilities.vision.LandmarkAnalyzer
+import com.example.tvboxhost.capabilities.vision.LandmarkDetector
+import com.example.tvboxhost.capabilities.vision.Landmarks
+import com.example.tvboxhost.capabilities.vision.VisionBackend
+import com.example.tvboxhost.capabilities.vision.VisionEngine
+import com.example.tvboxhost.capabilities.vision.VisionModel
+import com.google.mediapipe.framework.image.BitmapExtractor
 import com.google.mediapipe.framework.image.BitmapImageBuilder
+import com.google.mediapipe.framework.image.MPImage
 import com.google.mediapipe.tasks.core.BaseOptions
+import com.google.mediapipe.tasks.core.Delegate
 import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.handlandmarker.HandLandmarker
+import com.google.mediapipe.tasks.vision.handlandmarker.NamedHandOptions
 
-/** Emits PreviewView pixels for the overlay, or upright normalized image coordinates for web apps. */
 internal class HandAnalyzer(
-    private val context: Context,
-    private val previewCoordinates: Boolean = true,
-    private val onResult: (FloatArray?) -> Unit
-) : ImageAnalysis.Analyzer {
-    @Volatile private var sensorToView: Matrix? = null
-    private var detector: HandLandmarker? = null
-    private var failed = false
+    context: Context,
+    previewCoordinates: Boolean = true,
+    onResult: (FloatArray?) -> Unit,
+) : LandmarkAnalyzer(HandDetector(context), previewCoordinates, "HandTiming", { onResult(it?.xy) })
 
-    override fun getTargetCoordinateSystem() = if (previewCoordinates) {
-        ImageAnalysis.COORDINATE_SYSTEM_VIEW_REFERENCED
-    } else ImageAnalysis.COORDINATE_SYSTEM_ORIGINAL
-
-    override fun updateTransform(matrix: Matrix?) {
-        sensorToView = matrix?.let { Matrix(it) }
-    }
-
-    override fun analyze(image: ImageProxy) {
-        try {
-            if (failed) return
-            val viewTransform = sensorToView
-            if (previewCoordinates && viewTransform == null) return
-            val tracker = detector ?: createDetector().also { detector = it }
-            val raw = image.toBitmap()
-            val rotation = Matrix().apply { setRotate(image.imageInfo.rotationDegrees.toFloat()) }
-            val upright = Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, rotation, false)
-            val imageBounds = RectF(0f, 0f, raw.width.toFloat(), raw.height.toFloat())
-            // createBitmap translates the rotated bounds to the origin.
-            rotation.mapRect(imageBounds)
-            rotation.postTranslate(-imageBounds.left, -imageBounds.top)
-
-            val input = BitmapImageBuilder(upright).build()
-            try {
-                val result = tracker.detectForVideo(input, image.imageInfo.timestamp / 1_000_000L)
-                val hand = result.landmarks().firstOrNull().orEmpty()
-                val xy = FloatArray(hand.size * 2)
-                hand.forEachIndexed { i, point ->
-                    xy[i * 2] = point.x()
-                    xy[i * 2 + 1] = point.y()
-                }
-                if (!previewCoordinates) {
-                    onResult(xy)
-                    return
-                }
-                val sensorToUpright = Matrix(image.imageInfo.sensorToBufferTransformMatrix)
-                sensorToUpright.postConcat(rotation)
-                val uprightToView = Matrix()
-                if (viewTransform == null || !sensorToUpright.invert(uprightToView)) return
-                uprightToView.preScale(upright.width.toFloat(), upright.height.toFloat())
-                uprightToView.postConcat(viewTransform)
-                uprightToView.mapPoints(xy)
-                onResult(xy)
-            } finally {
-                input.close()
-                if (raw !== upright) raw.recycle()
+private class HandDetector(context: Context) : LandmarkDetector {
+    private val engine = VisionEngine<MPImage, Landmarks>(
+        backends = buildList {
+            val graphics = context.getSystemService(ActivityManager::class.java)
+                ?.deviceConfigurationInfo?.reqGlEsVersion ?: 0
+            if (graphics >= 0x30001) {
+                // This split is specific to the Amlogic driver tested on the X5.
+                if (Build.VERSION.SDK_INT >= 31 && Build.SOC_MODEL == "AMLS905X5" &&
+                    Build.MODEL == "98G01MSL") add(VisionBackend.HYBRID)
+                add(VisionBackend.GPU)
             }
-        } catch (error: RuntimeException) {
-            reportError(error)
-        } catch (error: LinkageError) {
-            reportError(error)
+            add(VisionBackend.CPU)
+        },
+        create = { HandModel(context, it) },
+        onFallback = { backend, error -> Log.w("HandTiming", "Failed backend=$backend", error) },
+    )
+    override val backend get() = engine.backend
+
+    override fun detect(upright: Bitmap, timestampMs: Long): Landmarks {
+        val input = BitmapImageBuilder(upright).build()
+        return try {
+            engine.infer(input, timestampMs)
         } finally {
-            image.close()
+            input.close()
         }
     }
 
-    private fun createDetector(): HandLandmarker {
+    override fun close() = engine.close()
+}
+
+/** A single MediaPipe VIDEO graph retains the subject's region between frames. */
+private class HandModel(context: Context, backend: VisionBackend) : VisionModel<MPImage, Landmarks> {
+    private val tracker: HandLandmarker
+    private val search = if (backend == VisionBackend.HYBRID) HandSearch() else null
+
+    init {
+        val base = BaseOptions.builder()
+        when (backend) {
+            VisionBackend.HYBRID -> base.setModelAssetBuffer(
+                HybridHandModel.load(context.assets, context.assets)
+            )
+            VisionBackend.GPU -> base.setModelAssetPath("hand_landmarker.task").setDelegate(Delegate.GPU)
+            VisionBackend.CPU -> base.setModelAssetPath("hand_landmarker.task").setDelegate(Delegate.CPU)
+        }
         val options = HandLandmarker.HandLandmarkerOptions.builder()
-            .setBaseOptions(BaseOptions.builder().setModelAssetPath("hand_landmarker.task").build())
+            .setBaseOptions(base.build())
             .setNumHands(1)
             .setRunningMode(RunningMode.VIDEO)
             .build()
-        return HandLandmarker.createFromOptions(context, options)
+        // The X5 driver decides how to partition the two quantized graphs.
+        val selected = if (backend == VisionBackend.HYBRID) NamedHandOptions.forAdla(options) else options
+        tracker = HandLandmarker.createFromOptions(context, selected)
     }
 
-    private fun reportError(error: Throwable) {
-        Log.e("HandPreview", "Hand landmark detection failed", error)
-        failed = true
-        onResult(null)
+    override fun infer(input: MPImage, timestampMs: Long): Landmarks {
+        val recovery = search ?: return Landmarks(detect(input, timestampMs))
+        val points = recovery.detect(input.width, input.height, timestampMs) { crop, stamp ->
+            if (crop == null) {
+                detect(input, stamp)
+            } else {
+                val source = BitmapExtractor.extract(input)
+                val roi = Bitmap.createBitmap(source, crop.x, crop.y, crop.width, crop.height)
+                BitmapImageBuilder(roi).build().use { detect(it, stamp) }
+            }
+        }
+        return Landmarks(points)
     }
 
-    fun close() {
-        detector?.close()
+    private fun detect(input: MPImage, timestampMs: Long): FloatArray {
+        val hand = tracker.detectForVideo(input, timestampMs).landmarks().firstOrNull()
+            ?: return FloatArray(0)
+        check(hand.size == 21) { "Invalid hand landmark count" }
+        val xy = FloatArray(42)
+        hand.forEachIndexed { i, p ->
+            check(p.x().isFinite() && p.y().isFinite()) { "Invalid landmark coordinates" }
+            xy[i * 2] = p.x()
+            xy[i * 2 + 1] = p.y()
+        }
+        return xy
     }
+
+    override fun close() = tracker.close()
 }

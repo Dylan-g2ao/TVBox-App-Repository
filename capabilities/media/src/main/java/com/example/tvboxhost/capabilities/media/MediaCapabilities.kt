@@ -2,6 +2,7 @@ package com.example.tvboxhost.capabilities.media
 
 import android.Manifest
 import android.app.AlertDialog
+import com.example.tvboxhost.capabilities.fitRuntimeWindow
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.webkit.PermissionRequest
@@ -10,7 +11,7 @@ import android.webkit.WebView
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Lifecycle
-import androidx.webkit.WebViewAssetLoader
+import com.example.tvboxhost.capabilities.RuntimeWebOrigins
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.example.tvboxhost.capabilities.CapabilityDescriptor
@@ -18,7 +19,6 @@ import java.util.ArrayDeque
 
 /** Install the document APIs and mediate WebView capture requests on the UI thread. */
 class MediaCapabilities(private val host: ComponentActivity, private val web: WebView) : WebChromeClient() {
-    private val origin = "https://${WebViewAssetLoader.DEFAULT_DOMAIN}"
     private val permissions = mapOf(
         PermissionRequest.RESOURCE_VIDEO_CAPTURE to Manifest.permission.CAMERA,
         PermissionRequest.RESOURCE_AUDIO_CAPTURE to Manifest.permission.RECORD_AUDIO,
@@ -42,7 +42,7 @@ class MediaCapabilities(private val host: ComponentActivity, private val web: We
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) &&
             WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
             val script = host.assets.open("tvbox-media.js").bufferedReader().use { it.readText() }
-            WebViewCompat.addDocumentStartJavaScript(web, script, setOf(origin))
+            WebViewCompat.addDocumentStartJavaScript(web, script, RuntimeWebOrigins.bridgeOrigins)
             web.webChromeClient = this
             descriptors = listOf(
                 CapabilityDescriptor("media.camera", 1, "TVBoxCamera"),
@@ -52,13 +52,12 @@ class MediaCapabilities(private val host: ComponentActivity, private val web: We
         } else descriptors = emptyList()
     }
 
-    private fun local(uri: Uri) = uri.scheme == "https" && uri.encodedAuthority == WebViewAssetLoader.DEFAULT_DOMAIN
-
     private fun allowed(request: PermissionRequest): Boolean {
         val page = web.url?.let(Uri::parse) ?: return false
         return web.isShown && host.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) &&
-            local(page) && (page.path == "/" || page.path.orEmpty().startsWith("/apps/")) &&
-            local(request.origin) && request.resources.isNotEmpty() && request.resources.all { it in permissions }
+            RuntimeWebOrigins.isRuntimePage(page) && (page.path == "/" || page.path.orEmpty().startsWith("/apps/")) &&
+            page.scheme == request.origin.scheme && page.encodedAuthority == request.origin.encodedAuthority &&
+            request.resources.isNotEmpty() && request.resources.all { it in permissions }
     }
 
     override fun onPermissionRequest(request: PermissionRequest) {
@@ -95,7 +94,7 @@ class MediaCapabilities(private val host: ComponentActivity, private val web: We
                     systemRequest = request
                     launcher.launch(missing.toTypedArray())
                 }
-            }.show()
+            }.show().fitRuntimeWindow()
     }
 
     private fun finish(request: PermissionRequest, allow: Boolean) {

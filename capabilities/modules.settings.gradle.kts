@@ -1,7 +1,8 @@
 val capabilityRoot = settingsDir.resolve("../capabilities").canonicalFile
 
 include(":capabilities:core", ":capabilities:hand", ":capabilities:media", ":capabilities:platform")
-include(":capabilities:fitness")
+include(":capabilities:fitness", ":capabilities:vision-core")
+project(":capabilities:vision-core").projectDir = capabilityRoot.resolve("vision.core")
 project(":capabilities:fitness").projectDir = capabilityRoot.resolve("fitness")
 project(":capabilities").projectDir = capabilityRoot
 project(":capabilities:core").projectDir = capabilityRoot.resolve("core")

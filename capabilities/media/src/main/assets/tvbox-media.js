@@ -19,8 +19,10 @@
             if (document.hidden || !navigator.mediaDevices?.getUserMedia) {
                 return Promise.reject(new DOMException("Capture unavailable", "NotAllowedError"));
             }
-            if (kind === "video" && constraints && typeof constraints === "object") {
-                constraints = {...constraints};
+            if (kind === "video" && (constraints === true || (constraints && typeof constraints === "object"))) {
+                // Prefer the HIK's 30 fps mode without excluding slower USB cameras or
+                // overriding the application's own frame rate / power budget.
+                constraints = {frameRate: {ideal: 30}, ...constraints};
                 // A saved lens preference must not exclude the box's only attached camera.
                 for (const key of ["facingMode", "deviceId"]) {
                     const exact = constraints[key]?.exact;

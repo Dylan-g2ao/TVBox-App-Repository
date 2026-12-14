@@ -10,18 +10,18 @@ import android.webkit.WebView
 import android.widget.Button
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.camera.core.CameraSelector
-import androidx.camera.core.ImageAnalysis
-import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnLayout
 import androidx.webkit.JavaScriptReplyProxy
-import com.example.tvboxhost.capabilities.CapabilityDescriptor
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import com.example.tvboxhost.capabilities.CapabilityPreview
+import com.example.tvboxhost.capabilities.CapabilityDescriptor
 import com.example.tvboxhost.capabilities.RuntimeCapability
+import com.example.tvboxhost.capabilities.RuntimeWebOrigins
+import com.example.tvboxhost.capabilities.vision.VisionCamera
 import org.json.JSONArray
 import org.json.JSONObject
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
 
 /** One foreground document at a time. Camera access starts at the native button. */
 class HandTrackingCapability(
@@ -30,6 +30,21 @@ class HandTrackingCapability(
     controls: ViewGroup,
 ) : RuntimeCapability {
     override val descriptor = CapabilityDescriptor("vision.hand-landmarks", 1, "TVBoxHand")
+    // Share the one user-authorized stream. Helpers only process frames passed by the page.
+    override val documentCapabilities = buildList {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) ||
+            !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return@buildList
+
+        for ((name, bridge) in listOf(
+            "hand-pointer" to "TVBoxHandPointer",
+            "hand-gestures" to "TVBoxHandGestures",
+            "hand-motion" to "TVBoxHandMotion",
+        )) {
+            val script = host.assets.open("tvbox-$name.js").bufferedReader().use { it.readText() }
+            WebViewCompat.addDocumentStartJavaScript(web, script, RuntimeWebOrigins.bridgeOrigins)
+            add(CapabilityDescriptor("vision.$name", 1, bridge))
+        }
+    }
     override val preview = CapabilityPreview(R.string.hand_title, HandPreviewActivity::class.java)
     private val toggle = host.layoutInflater.inflate(R.layout.hand_control, controls, false) as Button
     private val cameraPermission = host.activityResultRegistry.register(
@@ -41,13 +56,11 @@ class HandTrackingCapability(
     private var session = 0L
     private var permissionSession: Long? = null
     private var running = false
-    private var provider: ProcessCameraProvider? = null
-    private var useCase: ImageAnalysis? = null
-    private var analyzer: HandAnalyzer? = null
-    private var worker: ExecutorService? = null
+    private var camera: VisionCamera? = null
 
     init {
         controls.addView(toggle)
+        toggle.nextFocusDownId = web.id
         toggle.setOnClickListener {
             when {
                 running -> reset()
@@ -68,12 +81,17 @@ class HandTrackingCapability(
                 reply = sender
                 toggle.setText(R.string.hand_enable)
                 toggle.visibility = View.VISIBLE
-                toggle.requestFocus()
+                toggle.doOnLayout {
+                    if (!toggle.isInTouchMode) focusPendingConsent()
+                }
                 status("awaiting")
             }
             "stop" -> if (sender === reply) reset()
         }
     }
+
+    fun focusPendingConsent(): Boolean =
+        reply != null && !running && permissionSession == null && toggle.isShown && toggle.requestFocus()
 
     private fun onPermissionResult(granted: Boolean) {
         val requested = permissionSession
@@ -86,48 +104,40 @@ class HandTrackingCapability(
         val current = session
         running = true
         toggle.setText(R.string.hand_disable)
-        val ready = ProcessCameraProvider.getInstance(host)
-        ready.addListener({
-            if (session != current) return@addListener
-            try {
-                val cameras = ready.get()
-                val selector = CameraSelector.Builder().build()
-                val frames = ImageAnalysis.Builder()
-                    .setTargetRotation(web.display.rotation)
-                    .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
-                    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                    .build()
-                val executor = Executors.newSingleThreadExecutor()
-                val tracker = HandAnalyzer(host.applicationContext, previewCoordinates = false) { xy ->
-                    val time = SystemClock.elapsedRealtime()
-                    main.execute {
-                        if (session == current) {
-                            if (xy == null) reset("unavailable") else sendFrame(xy, time)
-                        }
-                    }
+        if (toggle.hasFocus()) web.requestFocus()
+        val tracker = HandAnalyzer(host.applicationContext, previewCoordinates = false) { xy ->
+            // Preserve every completed motion segment, but never publish after a stop.
+            val message = xy?.let { frameMessage(it, SystemClock.elapsedRealtime()) }
+            main.execute {
+                if (session == current) {
+                    if (message == null) reset("unavailable") else reply?.postMessage(message)
                 }
-                provider = cameras
-                useCase = frames
-                worker = executor
-                analyzer = tracker
-                frames.setAnalyzer(executor, tracker)
-                cameras.bindToLifecycle(host, selector, frames)
-                status("started")
-            } catch (error: Exception) {
-                Log.e("WebHandTracking", "Could not start camera analysis", error)
-                reset("unavailable")
             }
-        }, main)
+        }
+        fun unavailable(error: Exception) {
+            if (session != current) return
+            Log.e("WebHandTracking", "Could not start camera analysis", error)
+            reset("unavailable")
+        }
+        val stream = VisionCamera(tracker)
+        camera = stream
+        try {
+            stream.start(host, host, web.display.rotation, onStarted = {
+                if (session == current) status("started")
+            }, onFailure = ::unavailable)
+        } catch (error: Exception) {
+            unavailable(error)
+        }
     }
 
-    private fun sendFrame(xy: FloatArray, time: Long) {
+    private fun frameMessage(xy: FloatArray, time: Long): String {
         val points = JSONArray()
         for (i in xy.indices step 2) {
             points.put(JSONArray().put(xy[i].toDouble().coerceIn(0.0, 1.0))
                 .put(xy[i + 1].toDouble().coerceIn(0.0, 1.0)))
         }
-        reply?.postMessage(JSONObject().put("type", "frame").put("points", points)
-            .put("timeMs", time).toString())
+        return JSONObject().put("type", "frame").put("points", points)
+            .put("timeMs", time).toString()
     }
 
     private fun status(state: String) {
@@ -143,17 +153,9 @@ class HandTrackingCapability(
         status(state)
         reply = null
         running = false
+        if (toggle.hasFocus() && web.isShown) web.requestFocus()
         toggle.visibility = View.GONE
-        useCase?.let { frames ->
-            frames.clearAnalyzer()
-            provider?.unbind(frames)
-        }
-        val tracker = analyzer
-        worker?.execute { tracker?.close() }
-        worker?.shutdown()
-        worker = null
-        analyzer = null
-        provider = null
-        useCase = null
+        camera?.close()
+        camera = null
     }
 }

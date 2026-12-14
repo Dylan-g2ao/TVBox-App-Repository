@@ -13,6 +13,9 @@ Runtime 随 APK 安装原生能力。多个 HTML 应用共享设备上的模型�
 | [speech.synthesis](speech.synthesis/) | [1](speech.synthesis/contracts/v1.md) | `window.TVBoxTTS` | 中文播报、停止、播报完成回执 |
 | [storage.app](storage.app/) | [1](storage.app/contracts/v1.md) | `window.TVBoxAppStorage` | 按应用 ID 保存和读取字符串 |
 | [vision.hand-landmarks](vision.hand-landmarks/) | [1](vision.hand-landmarks/contracts/v1.md) | `window.TVBoxHand` | 单手的 21 个归一化二维关键点、单调时间戳。无手时点数组为空。 |
+| [vision.hand-pointer](vision.hand-pointer/) | [1](vision.hand-pointer/contracts/v1.md) | `window.TVBoxHandPointer` | 镜像食指光标、目标停留进度和单次触发 |
+| [vision.hand-gestures](vision.hand-gestures/) | [1](vision.hand-gestures/contracts/v1.md) | `window.TVBoxHandGestures` | 单手张掌、握拳、剪刀手、捏合及不确定状态 |
+| [vision.hand-motion](vision.hand-motion/) | [1](vision.hand-motion/contracts/v1.md) | `window.TVBoxHandMotion` | 有效轨迹段、归一化或画布坐标、方向、速度和挥动判定 |
 | [vision.pose-landmarks](vision.pose-landmarks/) | [1](vision.pose-landmarks/contracts/v1.md) | `window.TVBoxPose` | 分析已有预览或画布，返回单人 33 个二维关节坐标及置信度 |
 | [workout.timer](workout.timer/) | [1](workout.timer/contracts/v1.md) | `window.TVBoxTimer` | 正计时、倒计时、暂停和继续 |
 | [workout.repetitions](workout.repetitions/) | [1](workout.repetitions/contracts/v1.md) | `window.TVBoxReps` | 关节夹角与高低阈值动作计数，支持深蹲、弯举等屈伸动作 |
@@ -23,11 +26,65 @@ Runtime 随 APK 安装原生能力。多个 HTML 应用共享设备上的模型�
 | [fitness/](fitness/) | 三项健身能力共用的 Android 模块。ML Kit 基础版姿态模型随 APK 安装，计时和计数可以独立使用。宿主创建 FitnessCapabilities，向注册表传入 descriptors，在页面切换、进入后台和销毁时调用 reset()。 |
 | [media/](media/) | 三项媒体能力共用的 Android 模块，包括 WebView 接口和相机、麦克风授权。各自描述文件的 `androidModule` 指向此目录 |
 | [modules.settings.gradle.kts](modules.settings.gradle.kts) | Gradle 模块路径和模型仓库配置 |
+| [vision.core/](vision.core/) | Android 内部的视觉公共模块，提供相机帧调度、图像旋转与坐标转换、推理后端切换、计时和资源释放 |
 | [HandAnalyzer.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandAnalyzer.kt) | 对摄像头帧运行 MediaPipe，输出手部关键点 |
 | [HandTrackingCapability.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandTrackingCapability.kt) | 向 HTML 应用提供 `TVBoxHand`，处理相机授权、启停与事件回传 |
 | [HandPreviewActivity.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandPreviewActivity.kt) 和 [HandOverlay.kt](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandOverlay.kt) | 运行原生预览并绘制手部骨架 |
 | [vision.hand-landmarks/build.gradle.kts](vision.hand-landmarks/build.gradle.kts) | 锁定模型版本，构建时将 `hand_landmarker.task` 打进 AAR |
 | [vision.hand-landmarks/contracts/](vision.hand-landmarks/contracts/) | 各主版本的接口说明。生成器按设备上报的 ID 和版本读取 |
+
+### 视觉能力如何调用
+
+应用按任务调用原子能力。单手跟踪使用 `vision.hand-landmarks` 的 `window.TVBoxHand`，人体姿态使用原有 `vision.pose-landmarks` 的 `window.TVBoxPose`。公共模块不额外注册 HTML 接口，应用无需选择芯片或管理模型。
+
+当前只有手部接入公共模块。网页手部能力用 `VisionCamera` 绑定相机并只处理最新帧，与原生手部预览共用 `HandAnalyzer` 和 `VisionEngine`。已验证的 X5 机型优先使用 HYBRID，初始化或推理失败时，同一帧依次重试 GPU、CPU，当前会话沿用可用后端。画面没有手时正常返回空数组。其他机型按图形能力选择 GPU 或 CPU。人体姿态继续使用原来的健身模块。
+
+X5 使用量化手掌检测和 21 点关键点网络。跟踪刚丢失时，[HandSearch](vision.hand-landmarks/src/main/java/com/example/tvboxhost/capabilities/hand/HandSearch.java) 会在同一帧上优先搜索手最后出现的区域，最多补搜一次。补搜失败照常发布空数组，下一帧使用全图。补搜成功后把坐标映射回原图并逐步放大搜索范围。HTML 接口、点的顺序和时间戳约定不变。模型生成、校准与复核见[量化工具说明](vision.hand-landmarks/tools/quantize/README.md)。
+
+### 一次采集如何供多个手部能力使用
+
+三个手部处理器由手部 Android 模块在页面启动时注入。它们直接消费 `TVBoxHand` 原始帧，不持有摄像头或运行第二份模型。WebView 缺少启动脚本支持时仅使用原始点。按需创建处理器，整个页面只订阅一次原始帧。下面的示例在用户点击开始后调用，`hitTest` 返回稳定的目标 ID 或 `null`，`render` 负责业务交互，`clear` 清除上次的画面和状态。
+
+```js
+function startHandSession(hitTest, render, clear, onStatus) {
+  const hand = window.TVBoxHand
+  if (!hand) return onStatus('unavailable')
+  const pointer = window.TVBoxHandPointer?.create({ dwellMs: 500 })
+  const gestures = window.TVBoxHandGestures?.create()
+  const motion = window.TVBoxHandMotion?.create()
+  let timer
+  function reset() {
+    clearTimeout(timer)
+    for (const helper of [pointer, gestures, motion]) helper?.reset()
+    clear()
+  }
+  hand.onmessage = event => {
+    const frame = JSON.parse(event.data)
+    if (frame.type === 'status') {
+      if (['stopped', 'unavailable', 'denied'].includes(frame.state)) reset()
+      onStatus(frame.state)
+      return
+    }
+    if (frame.type !== 'frame') return
+    const cursor = pointer?.update(frame, hitTest)
+    const pose = gestures?.update(frame)
+    const movement = motion?.update(frame)
+    if (!frame.points.length) return clear()
+    if (cursor === null || pose === null || movement === null) return
+    clearTimeout(timer)
+    timer = setTimeout(reset, 250)
+    render({ cursor, pose, movement, points: frame.points })
+  }
+  hand.postMessage('start')
+  return () => {
+    hand.postMessage('stop')
+    hand.onmessage = null
+    reset()
+  }
+}
+```
+
+收到 `awaiting` 时提示用户点击原生启用按钮，退出页面或切换模式时执行返回的停止函数。使用处理器返回的坐标时不要再镜像。缺少可选处理器时相应结果为 `undefined`，可按原始点实现简化交互或使用遥控器。不能同时识别两人的手势。
 
 ### HTML 如何发现能力
 

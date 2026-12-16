@@ -60,6 +60,74 @@
       "sha256": "fb139fc36f82756e41eaed19636ec02320b46cd97a91a70e75178bbd8a70ac64",
       "theme": "pond",
       "role": "foreground"
+    },
+    {
+      "id": "forest.clearing",
+      "version": 1,
+      "name": "林间草地与溪流",
+      "sha256": "7d93ba868a6c017c2023d128120679c2c95762e503900116075d0b9d371808b1",
+      "theme": "forest",
+      "role": "background"
+    },
+    {
+      "id": "forest.fawn",
+      "version": 1,
+      "name": "梅花鹿幼崽",
+      "sha256": "75fd96a8fdb7e64fca671037c4b62626185e7dc4672b21058ef5a2bde69bb3a8",
+      "theme": "forest",
+      "role": "character",
+      "facing": "right"
+    },
+    {
+      "id": "forest.fox",
+      "version": 1,
+      "name": "赤狐",
+      "sha256": "c9367febedc15dca1fc5624828264ac8619d3ebee2d3556e60aa8fe7e9f95c34",
+      "theme": "forest",
+      "role": "character",
+      "facing": "left"
+    },
+    {
+      "id": "forest.rabbit",
+      "version": 1,
+      "name": "小兔",
+      "sha256": "728c216812a34a37138c43f884639aa593d8fa959816d408a44c1b630713d71e",
+      "theme": "forest",
+      "role": "character",
+      "facing": "left"
+    },
+    {
+      "id": "forest.butterfly",
+      "version": 1,
+      "name": "蓝闪蝶",
+      "sha256": "0a24ca8580d822af05bc9698fe760d4783b0cf7782a0dc589e6d14ab4a15197d",
+      "theme": "forest",
+      "role": "character",
+      "facing": "up"
+    },
+    {
+      "id": "forest.stump",
+      "version": 1,
+      "name": "苔藓树桩",
+      "sha256": "a20243a7ae98375dfb103e981a137f48e022d005e4871c7cc97664de7ffa1aa9",
+      "theme": "forest",
+      "role": "prop"
+    },
+    {
+      "id": "forest.mushrooms",
+      "version": 1,
+      "name": "红伞蘑菇",
+      "sha256": "53c45188337bdc5f0510040479e97acaf12a0652bf5bc3bf036d5ee08def0444",
+      "theme": "forest",
+      "role": "foreground"
+    },
+    {
+      "id": "forest.fern",
+      "version": 1,
+      "name": "林下蕨草",
+      "sha256": "000675acf203cca1c4949ae12115696da3c73d05c883395e40d8e253469af2ce",
+      "theme": "forest",
+      "role": "foreground"
     }
   ]
 }

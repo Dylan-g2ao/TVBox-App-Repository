@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "pond.lotus",
+      "version": 1,
+      "name": "荷塘高清背景",
+      "sha256": "c8fa7e7c4970096ef8f2c81da3ef409c7697607066e804f683abfaafc4df2483",
+      "theme": "pond",
+      "role": "background"
+    },
+    {
+      "id": "pond.koi-red",
+      "version": 1,
+      "name": "红白锦鲤",
+      "sha256": "24071820a27883c05badb3435e943de30d34fb0eb78b34ce23fcae21ffeb9b37",
+      "theme": "pond",
+      "role": "character",
+      "facing": "left"
+    },
+    {
+      "id": "pond.koi-gold",
+      "version": 1,
+      "name": "黄金锦鲤",
+      "sha256": "46ce21ed13ce4ee686904e95c69fbd744ef1becf84b2a7a963c1fd88e9b2c2ee",
+      "theme": "pond",
+      "role": "character",
+      "facing": "left"
+    },
+    {
+      "id": "pond.koi-ink",
+      "version": 1,
+      "name": "墨色锦鲤",
+      "sha256": "16d9942ff0805adce4809d56ae133df9ea40bd38d90baeefcb471be8be5d08ec",
+      "theme": "pond",
+      "role": "character",
+      "facing": "left"
+    },
+    {
+      "id": "pond.boat",
+      "version": 1,
+      "name": "竹篷小木船",
+      "sha256": "10bab2e095228472e2c0a5b58451c7d814fdf0946687f726463366a366fc1bb6",
+      "theme": "pond",
+      "role": "prop",
+      "facing": "left"
+    },
+    {
+      "id": "pond.leaf",
+      "version": 1,
+      "name": "露珠荷叶",
+      "sha256": "66923dffe624a76fa850b449df2019ba6e1a2a65466cd016134c0375fdd7c188",
+      "theme": "pond",
+      "role": "foreground"
+    },
+    {
+      "id": "pond.bloom",
+      "version": 1,
+      "name": "粉色荷花",
+      "sha256": "fb139fc36f82756e41eaed19636ec02320b46cd97a91a70e75178bbd8a70ac64",
+      "theme": "pond",
+      "role": "foreground"
+    }
+  ]
+}

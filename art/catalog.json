@@ -10,6 +10,26 @@
       "role": "background"
     },
     {
+      "id": "pond.hero",
+      "version": 1,
+      "name": "荷叶舟船长",
+      "sha256": "49ef735f716f6335c7d073ed66edd9ae699e36003c2ecd1e36253316e3437442",
+      "theme": "pond",
+      "themeName": "荷塘",
+      "role": "character",
+      "facing": "right",
+      "pose": "floating",
+      "suitableFor": [
+        "floating",
+        "idle"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
+    },
+    {
       "id": "pond.koi-red",
       "version": 1,
       "name": "红白锦鲤",
@@ -68,6 +88,27 @@
       "sha256": "7d93ba868a6c017c2023d128120679c2c95762e503900116075d0b9d371808b1",
       "theme": "forest",
       "role": "background"
+    },
+    {
+      "id": "forest.hero",
+      "version": 1,
+      "name": "橡果巡林员",
+      "sha256": "f3b3469de674ed4cc0613741cef0d2ea5401f30766111c4e6abfe353d8d1e0e8",
+      "theme": "forest",
+      "themeName": "森林",
+      "role": "character",
+      "facing": "right",
+      "pose": "flying",
+      "suitableFor": [
+        "flying",
+        "floating",
+        "idle"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
     },
     {
       "id": "forest.fawn",
@@ -136,6 +177,27 @@
       "sha256": "ca4382edcdb96fc53116dc44be3b4d59d82d7c960d803dc9b524d0e5fc6cf64d",
       "theme": "ocean",
       "role": "background"
+    },
+    {
+      "id": "ocean.hero",
+      "version": 1,
+      "name": "潜艇领航员",
+      "sha256": "702440913b755beebc068c8e3bcf7599c216bfa681cfcbdf0ba0aa868e5e80d7",
+      "theme": "ocean",
+      "themeName": "海洋",
+      "role": "character",
+      "facing": "right",
+      "pose": "floating",
+      "suitableFor": [
+        "floating",
+        "swimming",
+        "idle"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
     },
     {
       "id": "ocean.turtle",
@@ -223,6 +285,27 @@
       "role": "background"
     },
     {
+      "id": "space.hero",
+      "version": 1,
+      "name": "星际骑手",
+      "sha256": "de578aa2a5974facff6df33b746b673f8afbf9b93e49ba2cb2a9118994452f88",
+      "theme": "space",
+      "themeName": "太空",
+      "role": "character",
+      "facing": "right",
+      "pose": "flying",
+      "suitableFor": [
+        "flying",
+        "floating",
+        "idle"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
+    },
+    {
       "id": "space.ship",
       "version": 1,
       "name": "星际飞船",
@@ -296,6 +379,27 @@
       "theme": "desert",
       "themeName": "沙漠",
       "role": "background"
+    },
+    {
+      "id": "desert.hero",
+      "version": 1,
+      "name": "飞毯探险家",
+      "sha256": "efb4e6e5129c5bf7a83fb77a60e06413ecd1bfbbc8e3def74873dcde4416491f",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "character",
+      "facing": "right",
+      "pose": "flying",
+      "suitableFor": [
+        "flying",
+        "floating",
+        "idle"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
     },
     {
       "id": "desert.camel",
@@ -416,6 +520,27 @@
       "theme": "snow",
       "themeName": "雪地",
       "role": "background"
+    },
+    {
+      "id": "snow.hero",
+      "version": 1,
+      "name": "雪橇探险家",
+      "sha256": "065be3cd4ad93d4b56dea4afbd4c886eb76ed8fe4e5582819b6eaa62118fa0ce",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "character",
+      "facing": "right",
+      "pose": "floating",
+      "suitableFor": [
+        "flying",
+        "floating",
+        "idle"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
     },
     {
       "id": "snow.arctic-fox",

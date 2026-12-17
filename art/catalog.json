@@ -128,6 +128,165 @@
       "sha256": "000675acf203cca1c4949ae12115696da3c73d05c883395e40d8e253469af2ce",
       "theme": "forest",
       "role": "foreground"
+    },
+    {
+      "id": "ocean.reef",
+      "version": 1,
+      "name": "浅海珊瑚礁",
+      "sha256": "ca4382edcdb96fc53116dc44be3b4d59d82d7c960d803dc9b524d0e5fc6cf64d",
+      "theme": "ocean",
+      "role": "background"
+    },
+    {
+      "id": "ocean.turtle",
+      "version": 1,
+      "name": "绿海龟",
+      "sha256": "8325fe1bbbf4d16d0df10aee7f796651966a84266ea26a81d4ac3d41b43e358b",
+      "theme": "ocean",
+      "role": "character",
+      "facing": "right"
+    },
+    {
+      "id": "ocean.clownfish",
+      "version": 1,
+      "name": "小丑鱼",
+      "sha256": "850a770bc256946dcc4d50dc7428b28bb0594e73159eaaa08b23014d76d98fe1",
+      "theme": "ocean",
+      "role": "character",
+      "facing": "left"
+    },
+    {
+      "id": "ocean.angelfish",
+      "version": 1,
+      "name": "神仙鱼",
+      "sha256": "ed0a9621098ea46178eddec7dd3bb7247f10a7782e34b71b05c3cb2bb80c57f3",
+      "theme": "ocean",
+      "role": "character",
+      "facing": "right"
+    },
+    {
+      "id": "ocean.jellyfish",
+      "version": 1,
+      "name": "粉色水母",
+      "sha256": "afd5118fac588f926bbe43731d433ff9eec76ae3082d6e648b6da6d2174f6fb4",
+      "theme": "ocean",
+      "role": "character",
+      "facing": "up"
+    },
+    {
+      "id": "ocean.ray",
+      "version": 1,
+      "name": "蝠鲼",
+      "sha256": "6637945d434548feabbb8e4bd0ed954dc5a28fd9a9402bedfb87aef2cab3791f",
+      "theme": "ocean",
+      "role": "character",
+      "facing": "left"
+    },
+    {
+      "id": "ocean.shell",
+      "version": 1,
+      "name": "珍珠贝",
+      "sha256": "b30479d3bcae7514dfcecd0796e92676105a5e17541852cac8e7ac60c9528db9",
+      "theme": "ocean",
+      "role": "prop"
+    },
+    {
+      "id": "ocean.starfish",
+      "version": 1,
+      "name": "橙色海星",
+      "sha256": "5390b94c07bb16e3a1fb93c3302231030d7c71032f76b0aa5e1e2a05a2575492",
+      "theme": "ocean",
+      "role": "foreground"
+    },
+    {
+      "id": "ocean.coral",
+      "version": 1,
+      "name": "鹿角珊瑚",
+      "sha256": "0bb9774ea9e9f5c12f0d571196640e6420046c27badf3188b6508bd099485a1d",
+      "theme": "ocean",
+      "role": "foreground"
+    },
+    {
+      "id": "ocean.kelp",
+      "version": 1,
+      "name": "海藻",
+      "sha256": "e9d995385037b6f472222302f172cd57a8b5e8c61f46d2a8f0e43244690dc96d",
+      "theme": "ocean",
+      "role": "foreground"
+    },
+    {
+      "id": "space.galaxy",
+      "version": 1,
+      "name": "深空星云",
+      "sha256": "45f6268f703d0697e3bea57d1ba426c50b8b7195cec03a5d83aa9b9a1e16c4c6",
+      "theme": "space",
+      "role": "background"
+    },
+    {
+      "id": "space.ship",
+      "version": 1,
+      "name": "星际飞船",
+      "sha256": "638095ff3ba0861293d04e71a8de61cafda2f01e58b47f9f11dd8c810e011948",
+      "theme": "space",
+      "role": "character",
+      "facing": "right"
+    },
+    {
+      "id": "space.astronaut",
+      "version": 1,
+      "name": "宇航员",
+      "sha256": "de257e88281ff1edb341095749c718f4a888fb93beb2d727576c2b63ed8ce6d8",
+      "theme": "space",
+      "role": "character"
+    },
+    {
+      "id": "space.planet",
+      "version": 1,
+      "name": "带环行星",
+      "sha256": "9931d1a373a1da07553f5194e19bf52e3295136c8a950fc3bfc064025d12de15",
+      "theme": "space",
+      "role": "prop"
+    },
+    {
+      "id": "space.moon",
+      "version": 1,
+      "name": "月球",
+      "sha256": "547bc054adfd5c340407409bca528c481ec8ef6952c6dc8ae8ba2c299c9d520e",
+      "theme": "space",
+      "role": "prop"
+    },
+    {
+      "id": "space.satellite",
+      "version": 1,
+      "name": "人造卫星",
+      "sha256": "b4b52fecba9548e567397a7769c52651bb0945cb586a4f1daae1adb47544ae38",
+      "theme": "space",
+      "role": "prop"
+    },
+    {
+      "id": "space.asteroid",
+      "version": 1,
+      "name": "陨石",
+      "sha256": "14485e54473d46edc6b748414e3473228ef284bec8cb88023f2dd92564f7e324",
+      "theme": "space",
+      "role": "prop"
+    },
+    {
+      "id": "space.star",
+      "version": 1,
+      "name": "金色星星",
+      "sha256": "cb973707c6b47906485359425fcd9dbb6289d2bf0c9d7e10deb4224886f534b9",
+      "theme": "space",
+      "role": "prop"
+    },
+    {
+      "id": "space.comet",
+      "version": 1,
+      "name": "冰蓝彗星",
+      "sha256": "b56beaed4d2ff871590c7ecb3fb8b7e10a85062932813d91f04dbb69083e83af",
+      "theme": "space",
+      "role": "effect",
+      "facing": "left"
     }
   ]
 }

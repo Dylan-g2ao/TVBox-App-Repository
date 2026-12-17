@@ -287,6 +287,248 @@
       "theme": "space",
       "role": "effect",
       "facing": "left"
+    },
+    {
+      "id": "desert.oasis",
+      "version": 1,
+      "name": "沙丘绿洲",
+      "sha256": "7abcdcf5d46b42647fb3ef2c294328c511b5d87883d3e2e0193bd2f023796e17",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "background"
+    },
+    {
+      "id": "desert.camel",
+      "version": 1,
+      "name": "骆驼",
+      "sha256": "4b97c5a2c8af750b4722235e1005071c83e844f7364e2d520b3f1b4f36f6f638",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "character",
+      "facing": "right",
+      "pose": "standing",
+      "suitableFor": [
+        "idle",
+        "decoration",
+        "dialogue"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
+    },
+    {
+      "id": "desert.fennec",
+      "version": 1,
+      "name": "耳廓狐",
+      "sha256": "d97d44ef9ba4f920223728367408a87292efc2382a37c36c88d7f92998fbbac2",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "character",
+      "facing": "left",
+      "pose": "standing",
+      "suitableFor": [
+        "idle",
+        "decoration",
+        "dialogue"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
+    },
+    {
+      "id": "desert.falcon",
+      "version": 1,
+      "name": "游隼",
+      "sha256": "838e0e5898c326a8ae525a2d9a0c7b96f1fb326a57fc0e3355ee1b717481c23c",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "character",
+      "facing": "right",
+      "pose": "flying",
+      "suitableFor": [
+        "flying",
+        "decoration"
+      ]
+    },
+    {
+      "id": "desert.pyramid",
+      "version": 1,
+      "name": "金字塔",
+      "sha256": "9739f63804ccf31648f20a130a44faec49e2a654485027a36cc3648344201ebf",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "prop"
+    },
+    {
+      "id": "desert.chest",
+      "version": 1,
+      "name": "黄金宝箱",
+      "sha256": "7ef320e39469d3faf350a66287084f2b65e7c2e663ac4fb20722de54992df31c",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "prop"
+    },
+    {
+      "id": "desert.scarab",
+      "version": 1,
+      "name": "圣甲虫",
+      "sha256": "c560c8997479e34eb8fb168ab0b76c5687b496c09111c64cbb844bfc01d5c770",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "prop"
+    },
+    {
+      "id": "desert.cactus",
+      "version": 1,
+      "name": "仙人掌",
+      "sha256": "4cf8b4b4f48e65a6eb1f472ccf819637478897eb0d45c9226a55e96a8aa5b6c8",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "foreground"
+    },
+    {
+      "id": "desert.palm",
+      "version": 1,
+      "name": "椰枣树",
+      "sha256": "6c8d1d9dd3896a2034ee60e4059b294603c5ff0f9ce1168867b0a5610a2be2fd",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "foreground"
+    },
+    {
+      "id": "desert.rocks",
+      "version": 1,
+      "name": "红砂岩",
+      "sha256": "12a9c5c41b69fabf6978fb3447d4f0f440edd6b564c27b9b93769b3b8d01243f",
+      "theme": "desert",
+      "themeName": "沙漠",
+      "role": "foreground"
+    },
+    {
+      "id": "snow.aurora",
+      "version": 1,
+      "name": "极光雪山",
+      "sha256": "ddb1bd87581aa0cd6ca2e027da8bf856de7489b4943ce6556bb2ab8fb4c4e9a4",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "background"
+    },
+    {
+      "id": "snow.arctic-fox",
+      "version": 1,
+      "name": "北极狐",
+      "sha256": "e7c0641beb95c7214d8f19d448ed4d399beffdbb6611fbb3f94a0221e8779640",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "character",
+      "facing": "right",
+      "pose": "standing",
+      "suitableFor": [
+        "idle",
+        "decoration",
+        "dialogue"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
+    },
+    {
+      "id": "snow.reindeer",
+      "version": 1,
+      "name": "驯鹿",
+      "sha256": "1de7be59e295e5a6a8cee67bf53c851655e5f60b2e219dc0891f99d3bb83c9a5",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "character",
+      "facing": "left",
+      "pose": "standing",
+      "suitableFor": [
+        "idle",
+        "decoration",
+        "dialogue"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
+    },
+    {
+      "id": "snow.owl",
+      "version": 1,
+      "name": "雪鸮",
+      "sha256": "042221c890602a857bb8e19cecc4a3af485286414bed2131d386d2fa041c8056",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "character",
+      "facing": "left",
+      "pose": "flying",
+      "suitableFor": [
+        "flying",
+        "decoration"
+      ]
+    },
+    {
+      "id": "snow.cabin",
+      "version": 1,
+      "name": "小木屋",
+      "sha256": "9a01699511ab711eaa3813c9b197681a0a0b00fc65483cb137bb58d27a473b6a",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "prop"
+    },
+    {
+      "id": "snow.sled",
+      "version": 1,
+      "name": "雪橇",
+      "sha256": "dd4357daeba19fd49de2735c17658b0e637cb32dbc611a8eeeb6998d4ab198d4",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "prop",
+      "facing": "right"
+    },
+    {
+      "id": "snow.snowman",
+      "version": 1,
+      "name": "雪人",
+      "sha256": "c98329fa157db451c1379e17d4043bdf799ab47210cd2d3d52b86b9b47254787",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "prop",
+      "facing": "right"
+    },
+    {
+      "id": "snow.crystal",
+      "version": 1,
+      "name": "冰晶",
+      "sha256": "99aabea62afaef31e357c790f316387420b3796eb919d093abe4dd0a03bc2122",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "prop"
+    },
+    {
+      "id": "snow.lantern",
+      "version": 1,
+      "name": "提灯",
+      "sha256": "0eb7fdf45261e4910562fbfa7f415478c686ea3f020e1ef7ed9b0154b0195024",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "prop"
+    },
+    {
+      "id": "snow.spruce",
+      "version": 1,
+      "name": "覆雪云杉",
+      "sha256": "7132b26389bff4a8f8ad52afefa28995d91df4bb239c4a54c88dae15d9510cf3",
+      "theme": "snow",
+      "themeName": "雪地",
+      "role": "foreground"
     }
   ]
 }

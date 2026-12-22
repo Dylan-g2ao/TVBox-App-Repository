@@ -44,6 +44,17 @@
       "requires": ["forest.clearing", "forest.fern", "forest.butterfly", "forest.mushrooms", "forest.stump", "forest.fawn"],
       "cover": "forest/grove/cover-v1.png",
       "coverSha256": "6d628f0fc557af692af79810657abc01ce49fe2c7433a218fa661e63baf91b3a"
+    },
+    {
+      "id": "common.motes",
+      "version": 1,
+      "theme": "common",
+      "kind": "effect",
+      "name": "通用光点",
+      "tags": ["跨主题", "风沙", "浮光", "星尘"],
+      "requires": [],
+      "cover": "common/motes/cover-v1.png",
+      "coverSha256": "738fd2572417c110b7dcc518f7f0179b4d1611265c69598f3d1318a2be18f84f"
     }
   ],
   "assets": [

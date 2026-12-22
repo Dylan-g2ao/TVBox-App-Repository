@@ -1,0 +1,28 @@
+{
+  "id": "component.navigation",
+  "version": 1,
+  "name": "导航栏",
+  "description": "通过方向键切换栏目，突出当前选项。",
+  "props": {
+    "items": {
+      "type": "strings",
+      "default": [
+        "首页",
+        "挑战",
+        "成就"
+      ],
+      "minItems": 1,
+      "maxItems": 8,
+      "maxLength": 20
+    },
+    "selected": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 7
+    }
+  },
+  "actions": [
+    "change"
+  ]
+}

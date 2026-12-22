@@ -1,0 +1,24 @@
+{
+  "id": "component.card",
+  "version": 1,
+  "name": "信息卡片",
+  "description": "用短标签、标题和说明展示关卡或活动信息。",
+  "props": {
+    "title": {
+      "type": "string",
+      "default": "林间寻宝",
+      "maxLength": 48
+    },
+    "description": {
+      "type": "string",
+      "default": "收集十颗星星，点亮小径。",
+      "maxLength": 160
+    },
+    "tag": {
+      "type": "string",
+      "default": "每日挑战",
+      "maxLength": 20
+    }
+  },
+  "actions": []
+}

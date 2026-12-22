@@ -1,0 +1,32 @@
+{
+  "id": "theme.nature",
+  "version": 1,
+  "name": "森野",
+  "description": "适合呼吸练习、户外探索与自然科普",
+  "scheme": "light",
+  "colors": {
+    "background": "#F2F5E9",
+    "surface": "#FDFFF6",
+    "raised": "#E2ECD9",
+    "text": "#193C2B",
+    "muted": "#4E6755",
+    "accent": "#126344",
+    "onAccent": "#FFFFFF",
+    "focus": "#784708",
+    "border": "#BDD2B4",
+    "track": "#C1DAB5",
+    "danger": "#A63526",
+    "onDanger": "#FFFFFF"
+  },
+  "radii": {
+    "panel": 20,
+    "control": 14,
+    "pill": 99
+  },
+  "typography": {
+    "title": 30,
+    "body": 18,
+    "small": 15,
+    "weight": 600
+  }
+}

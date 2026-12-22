@@ -1,0 +1,32 @@
+{
+  "id": "theme.kids",
+  "version": 1,
+  "name": "童趣",
+  "description": "适合亲子问答、识字练习与趣味挑战",
+  "scheme": "light",
+  "colors": {
+    "background": "#FFF5DA",
+    "surface": "#FFFEF3",
+    "raised": "#FFE8C2",
+    "text": "#4C2716",
+    "muted": "#81543C",
+    "accent": "#BA3813",
+    "onAccent": "#FFFFFF",
+    "focus": "#7235AE",
+    "border": "#EAC492",
+    "track": "#F9D49D",
+    "danger": "#A81942",
+    "onDanger": "#FFFFFF"
+  },
+  "radii": {
+    "panel": 24,
+    "control": 22,
+    "pill": 99
+  },
+  "typography": {
+    "title": 32,
+    "body": 20,
+    "small": 16,
+    "weight": 700
+  }
+}

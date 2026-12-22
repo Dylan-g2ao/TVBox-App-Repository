@@ -1,0 +1,23 @@
+{
+  "id": "component.toast",
+  "version": 1,
+  "name": "消息提示",
+  "description": "简短显示操作结果，保留当前焦点。",
+  "props": {
+    "message": {
+      "type": "string",
+      "default": "游戏进度已保存",
+      "maxLength": 120
+    },
+    "tone": {
+      "type": "string",
+      "default": "info",
+      "enum": [
+        "info",
+        "success",
+        "error"
+      ]
+    }
+  },
+  "actions": []
+}

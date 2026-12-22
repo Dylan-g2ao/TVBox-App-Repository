@@ -1,0 +1,32 @@
+{
+  "id": "theme.midnight",
+  "version": 1,
+  "name": "午夜",
+  "description": "适合夜间观影、音乐播放与睡眠计时",
+  "scheme": "dark",
+  "colors": {
+    "background": "#0B1323",
+    "surface": "#121F35",
+    "raised": "#1D304A",
+    "text": "#F2F8FF",
+    "muted": "#AFBFD8",
+    "accent": "#78D6FF",
+    "onAccent": "#06243D",
+    "focus": "#FFD27B",
+    "border": "#314863",
+    "track": "#3C5372",
+    "danger": "#FF8995",
+    "onDanger": "#410D1B"
+  },
+  "radii": {
+    "panel": 18,
+    "control": 12,
+    "pill": 99
+  },
+  "typography": {
+    "title": 30,
+    "body": 18,
+    "small": 15,
+    "weight": 600
+  }
+}

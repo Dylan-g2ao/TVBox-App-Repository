@@ -1,0 +1,37 @@
+{
+  "id": "component.selector",
+  "version": 1,
+  "name": "选项选择器",
+  "description": "用左右方向键调整当前选项。",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "游戏难度",
+      "maxLength": 36
+    },
+    "items": {
+      "type": "strings",
+      "default": [
+        "轻松",
+        "标准",
+        "挑战"
+      ],
+      "minItems": 1,
+      "maxItems": 8,
+      "maxLength": 20
+    },
+    "selected": {
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 7
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "actions": [
+    "change"
+  ]
+}

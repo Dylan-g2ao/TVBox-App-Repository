@@ -1,0 +1,29 @@
+{
+  "id": "component.button",
+  "version": 1,
+  "name": "按钮",
+  "description": "按确认键执行操作。主操作、辅助操作和危险操作各有独立样式。",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "开始游戏",
+      "maxLength": 40
+    },
+    "variant": {
+      "type": "string",
+      "default": "primary",
+      "enum": [
+        "primary",
+        "secondary",
+        "danger"
+      ]
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "actions": [
+    "activate"
+  ]
+}

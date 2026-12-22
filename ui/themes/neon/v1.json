@@ -1,0 +1,32 @@
+{
+  "id": "theme.neon",
+  "version": 1,
+  "name": "霓虹",
+  "description": "适合街机游戏、体感竞速与积分排行",
+  "scheme": "dark",
+  "colors": {
+    "background": "#130E20",
+    "surface": "#201735",
+    "raised": "#2C2143",
+    "text": "#FBF7FF",
+    "muted": "#C4B5DA",
+    "accent": "#DAFF38",
+    "onAccent": "#1E2703",
+    "focus": "#44ECFC",
+    "border": "#50416F",
+    "track": "#53416C",
+    "danger": "#FF73A1",
+    "onDanger": "#3E0421"
+  },
+  "radii": {
+    "panel": 10,
+    "control": 6,
+    "pill": 99
+  },
+  "typography": {
+    "title": 32,
+    "body": 18,
+    "small": 15,
+    "weight": 700
+  }
+}

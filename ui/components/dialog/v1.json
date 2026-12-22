@@ -1,0 +1,32 @@
+{
+  "id": "component.dialog",
+  "version": 1,
+  "name": "确认弹窗",
+  "description": "提示操作后果，让用户选择确认或取消。",
+  "props": {
+    "title": {
+      "type": "string",
+      "default": "重新开始？",
+      "maxLength": 48
+    },
+    "message": {
+      "type": "string",
+      "default": "本局进度将清空。",
+      "maxLength": 200
+    },
+    "confirmLabel": {
+      "type": "string",
+      "default": "重新开始",
+      "maxLength": 24
+    },
+    "cancelLabel": {
+      "type": "string",
+      "default": "取消",
+      "maxLength": 24
+    }
+  },
+  "actions": [
+    "confirm",
+    "cancel"
+  ]
+}

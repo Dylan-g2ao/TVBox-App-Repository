@@ -1,0 +1,25 @@
+{
+  "id": "component.scoreboard",
+  "version": 1,
+  "name": "计分板",
+  "description": "突出本局分数，支持自定义名称和单位。",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "本局得分",
+      "maxLength": 32
+    },
+    "score": {
+      "type": "integer",
+      "default": 1280,
+      "min": 0,
+      "max": 999999
+    },
+    "unit": {
+      "type": "string",
+      "default": "分",
+      "maxLength": 12
+    }
+  },
+  "actions": []
+}

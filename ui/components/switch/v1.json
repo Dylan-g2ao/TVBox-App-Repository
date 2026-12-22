@@ -1,0 +1,24 @@
+{
+  "id": "component.switch",
+  "version": 1,
+  "name": "开关",
+  "description": "按确认键切换开启或关闭状态。",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "背景音乐",
+      "maxLength": 40
+    },
+    "checked": {
+      "type": "boolean",
+      "default": true
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "actions": [
+    "change"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "theme.midnight",
+      "name": "午夜",
+      "description": "适合夜间观影、音乐播放与睡眠计时",
+      "version": 1,
+      "path": "themes/midnight/v1.json",
+      "sha256": "07cff556fd978e830208485603f2bc1c904ea22c5a83b73c46e100c951c05829"
+    },
+    {
+      "id": "theme.minimal-light",
+      "name": "雪白",
+      "description": "适合天气预报、家庭日历与信息看板",
+      "version": 1,
+      "path": "themes/minimal-light/v1.json",
+      "sha256": "62ccf4d889d299ed7c935d75aad29833bc16a5b6989be8e54a1813862e95de33"
+    },
+    {
+      "id": "theme.nature",
+      "name": "森野",
+      "description": "适合呼吸练习、户外探索与自然科普",
+      "version": 1,
+      "path": "themes/nature/v1.json",
+      "sha256": "4d8402dcdf8bf46f000c84ac985aaf6fc206d7be12f1a151f8ed1ededbaeb244"
+    },
+    {
+      "id": "theme.kids",
+      "name": "童趣",
+      "description": "适合亲子问答、识字练习与趣味挑战",
+      "version": 1,
+      "path": "themes/kids/v1.json",
+      "sha256": "a066fb63c6b060b8076c33941eb438e7a1f63483a374defd7c45228a30870961"
+    },
+    {
+      "id": "theme.neon",
+      "name": "霓虹",
+      "description": "适合街机游戏、体感竞速与积分排行",
+      "version": 1,
+      "path": "themes/neon/v1.json",
+      "sha256": "afa5ca29362a358bf4c0cd6bd2b0a3d420fe58fa770779a59a3bf45abdc6f011"
+    }
+  ],
+  "components": [
+    {
+      "id": "component.button",
+      "name": "按钮",
+      "description": "按确认键执行操作。主操作、辅助操作和危险操作各有独立样式。",
+      "version": 1,
+      "path": "components/button/v1.json",
+      "sha256": "89cca46a65ce56a8c4043ff0facdae2fa8bead52c2d076ac39184139937e9e9b"
+    },
+    {
+      "id": "component.card",
+      "name": "信息卡片",
+      "description": "用短标签、标题和说明展示关卡或活动信息。",
+      "version": 1,
+      "path": "components/card/v1.json",
+      "sha256": "dc08526e26ceabc1758c5e8760d432d7ed87543ba4c788c2a4d465834a1eaf43"
+    },
+    {
+      "id": "component.dialog",
+      "name": "确认弹窗",
+      "description": "提示操作后果，让用户选择确认或取消。",
+      "version": 1,
+      "path": "components/dialog/v1.json",
+      "sha256": "5079694905bb1dd86e4232cb546ae1b0396a19ff1445f088808ded9ff954799b"
+    },
+    {
+      "id": "component.progress",
+      "name": "进度条",
+      "description": "用百分比和填充长度展示任务进度。",
+      "version": 1,
+      "path": "components/progress/v1.json",
+      "sha256": "20e570e45f8f1152373338dcd991d593916d538a79cbdc4e79a93a982ff902b8"
+    },
+    {
+      "id": "component.scoreboard",
+      "name": "计分板",
+      "description": "突出本局分数，支持自定义名称和单位。",
+      "version": 1,
+      "path": "components/scoreboard/v1.json",
+      "sha256": "0f73e96f23ce1f522cbef5b871b4b55a936eb8417fda6eaee455cfe13f64b2a4"
+    },
+    {
+      "id": "component.navigation",
+      "name": "导航栏",
+      "description": "通过方向键切换栏目，突出当前选项。",
+      "version": 1,
+      "path": "components/navigation/v1.json",
+      "sha256": "00cfd37c2829b05f1c15431ca11f2b7b35daa312c370283dc74f1a40b8b162fa"
+    },
+    {
+      "id": "component.list-item",
+      "name": "列表项",
+      "description": "用标题和说明标识入口，按确认键进入。",
+      "version": 1,
+      "path": "components/list-item/v1.json",
+      "sha256": "dea8324b831eca1794c6500c0e68e833c6b00c9ebdef3e9c4a4e9586d75c6d2f"
+    },
+    {
+      "id": "component.switch",
+      "name": "开关",
+      "description": "按确认键切换开启或关闭状态。",
+      "version": 1,
+      "path": "components/switch/v1.json",
+      "sha256": "08292986f86cd5f13cc8a7c472a3144ace6139e76d51a5c37b30439d56903e57"
+    },
+    {
+      "id": "component.selector",
+      "name": "选项选择器",
+      "description": "用左右方向键调整当前选项。",
+      "version": 1,
+      "path": "components/selector/v1.json",
+      "sha256": "5e27309e2d5789579115c2477a1949a1d169fc34a005870dce621961d1abd4e4"
+    },
+    {
+      "id": "component.toast",
+      "name": "消息提示",
+      "description": "简短显示操作结果，保留当前焦点。",
+      "version": 1,
+      "path": "components/toast/v1.json",
+      "sha256": "040b69c71c81000ebcc0107c792779e999b523e37dabce6f9e5f6d81ca300c8a"
+    }
+  ]
+}

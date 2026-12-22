@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TVBox UI · 离线自检</title>
+<link rel="stylesheet" href="../runtime/v1.css">
+<style>
+  body { margin: 5vw; font: 18px/1.65 system-ui, sans-serif; color: #e8f5ff; background: #0b1323 }
+  h1 { font-size: 26px }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere }
+  [data-result="pass"] pre { color: #89ecc8 }
+  [data-result="fail"] pre { color: #ffabab }
+</style>
+<body>
+  <h1>TVBox UI · 离线自检</h1>
+  <pre id="report" role="status">正在检查组件…</pre>
+  <div id="fixture"></div>
+  <script src="../preview/data.js"></script>
+  <script src="../runtime/v1.js"></script>
+  <script src="check.js"></script>
+</body>
+</html>

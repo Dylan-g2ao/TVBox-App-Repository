@@ -1,0 +1,25 @@
+{
+  "id": "component.list-item",
+  "version": 1,
+  "name": "列表项",
+  "description": "用标题和说明标识入口，按确认键进入。",
+  "props": {
+    "title": {
+      "type": "string",
+      "default": "继续游戏",
+      "maxLength": 48
+    },
+    "description": {
+      "type": "string",
+      "default": "第 3 关 · 萤火溪谷",
+      "maxLength": 120
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "actions": [
+    "activate"
+  ]
+}

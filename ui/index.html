@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+  <title>TVBox UI · 电视界面设计库</title>
+  <link rel="stylesheet" href="runtime/v1.css">
+  <link rel="stylesheet" href="preview/showcase.css">
+  <script defer src="preview/data.js"></script>
+  <script defer src="runtime/v1.js"></script>
+  <script defer src="preview/showcase.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 36" width="38" aria-hidden="true">
+        <path d="M13 2l7 6 7-6M4 13q0-5 5-5h22q5 0 5 5v14q0 5-5 5H9q-5 0-5-5z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.6"/>
+        <path d="M16 14l10 6-10 6z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <strong>TVBox <b>UI</b></strong>
+    </div>
+    <div id="views"></div>
+    <div id="palette" role="group" aria-label="切换主题"><span id="themeName" aria-live="polite"></span></div>
+  </header>
+  <main>
+    <section id="scene" aria-label="飞行场景示例">
+      <div class="panorama">
+        <svg class="art" viewBox="0 0 1200 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="var(--zenith)"/><stop offset=".45" stop-color="var(--sky)"/>
+              <stop offset=".82" stop-color="var(--dawn)"/>
+            </linearGradient>
+            <linearGradient id="shade">
+              <stop stop-color="var(--tv-surface)"/><stop offset=".2" stop-color="var(--tv-surface)" stop-opacity=".93"/>
+              <stop offset=".57" stop-color="var(--tv-surface)" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="paper" x1="0" y1="0" x2=".4" y2="1">
+              <stop stop-color="white"/><stop offset="1" stop-color="#e8efff"/>
+            </linearGradient>
+            <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="var(--dawn)"/><stop offset="1" stop-color="var(--sky)"/>
+            </linearGradient>
+            <radialGradient id="halo"><stop stop-color="var(--sun)" stop-opacity=".72"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+            <path id="spark" d="M0 -7Q1 -1 6 0Q1 1 0 7Q-1 1 -6 0Q-1 -1 0 -7" />
+            <path id="pine" d="M0 -90L-7 -67L-3 -69L-12 -53L-6 -55L-16 -35L-8 -38L-22 -11L-13 -16L-24 -2L-2 -5L-2 4H2V-5L24 -2L13 -16L22 -11L8 -38L16 -35L6 -55L12 -53L3 -69L7 -67Z"/>
+          </defs>
+          <rect width="1200" height="390" fill="url(#sky)"/>
+          <circle cx="868" cy="184" r="270" fill="url(#halo)"/>
+          <circle cx="868" cy="184" r="103" fill="var(--sun)" opacity=".12"/>
+          <circle cx="868" cy="184" r="81" fill="var(--sun)"/>
+          <g id="skyDots" fill="var(--sun)"></g>
+          <g fill="var(--sun)" opacity=".48">
+            <path d="M923 169h179q-36-7-64-6-28-18-55-1-31 1-60 7M462 157h181q-31-5-52-5-26-12-57-2-46 0-72 7"/>
+            <path d="M667 192h185q-26-6-50-4-26-11-49-2-51 0-86 6"/>
+          </g>
+          <path fill="var(--far)" d="M0 110L160 95 324 179 367 156 442 195 481 166 526 206 582 162 669 224 698 211 740 237 785 218 828 246 853 232 892 248 975 175 992 179 1048 128 1063 145 1080 139 1171 202 1200 170V345H0Z"/>
+          <path fill="var(--sun)" opacity=".58" d="M1048 128L974 204 1006 181 1023 180 1041 154 1048 169 1058 157 1091 180 1079 157 1080 139 1063 145Z M582 162L547 190 570 181 575 191 587 176 611 193Z"/>
+          <path fill="var(--ridge)" d="M0 122L276 90 402 168 441 159 545 237 592 213 627 231 643 227 738 276 789 259 834 281 910 250 930 256 992 212 1021 221 1081 184 1190 99 1200 109V338H0Z"/>
+          <path fill="var(--slope)" d="M0 130L360 183 493 231 546 224 633 275 759 301 840 314 968 278 1084 239 1200 184V349H0Z"/>
+          <rect y="314" width="1200" height="76" fill="url(#water)"/>
+          <g id="reflections" fill="var(--sun)"></g>
+          <path fill="var(--pines)" d="M0 216L504 262 596 301 671 319 754 331 569 333 781 373 842 390H0Z M932 347L1012 324 1105 292 1200 262V390H1000L1104 362Z"/>
+          <g id="trees" fill="var(--pines)"></g>
+          <path fill="var(--near)" d="M0 250L337 247 520 306 591 352 708 390H0Z M967 390L1110 350 1200 305V390Z"/>
+          <g id="nearTrees" fill="var(--near)"></g>
+          <g id="route" fill="none" stroke="white" stroke-linecap="round">
+            <path d="M326 274C500 361 724 153 634 113C546 73 580 267 774 134" stroke-width="2.5" stroke-dasharray="8 10" opacity=".9"/>
+          </g>
+          <g transform="translate(764,77) rotate(-9 65 36)">
+            <path d="M0 29L153 0 54 51 51 86 32 50Z" fill="#819edc"/>
+            <path d="M51 86L87 57 53 48Z" fill="#405583"/>
+            <path d="M0 29L153 0 32 50Z" fill="url(#paper)"/>
+            <path d="M53 48L153 0 99 87Z" fill="url(#paper)"/>
+            <path d="M32 50L153 0 42 53 51 86Z" fill="#b8cffa"/>
+          </g>
+          <rect width="1200" height="390" fill="url(#shade)"/>
+        </svg>
+        <div class="hero-copy">
+          <div class="kicker"><span></span><span id="segment"></span></div>
+          <h1>飞越群山</h1>
+          <div id="flightButtons"></div>
+        </div>
+      </div>
+      <div class="dashboard">
+        <div id="stats"></div>
+        <div id="destination"></div>
+        <div id="controls"></div>
+      </div>
+    </section>
+    <section id="library" hidden aria-label="组件图鉴">
+      <aside id="menu" aria-label="组件列表"></aside>
+      <article id="inspector">
+        <code id="identity"></code>
+        <h2 id="componentName"></h2>
+        <p id="summary"></p>
+        <div id="example"></div>
+        <div id="response" aria-live="polite"></div>
+      </article>
+    </section>
+  </main>
+  <footer><span><kbd>← ↑ ↓ →</kbd> 移动焦点</span><span><kbd>OK</kbd> 确认</span><span><kbd>Esc</kbd> 关闭弹窗</span></footer>
+  <div id="notifications" aria-live="polite"></div>
+</body>
+</html>

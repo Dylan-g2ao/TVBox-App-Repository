@@ -1,0 +1,32 @@
+{
+  "id": "theme.minimal-light",
+  "version": 1,
+  "name": "雪白",
+  "description": "适合天气预报、家庭日历与信息看板",
+  "scheme": "light",
+  "colors": {
+    "background": "#F1F5FB",
+    "surface": "#FFFFFF",
+    "raised": "#E6ECF9",
+    "text": "#18223A",
+    "muted": "#505F7D",
+    "accent": "#384BCD",
+    "onAccent": "#FFFFFF",
+    "focus": "#612FB2",
+    "border": "#C6D2E6",
+    "track": "#CDD8F2",
+    "danger": "#BA2648",
+    "onDanger": "#FFFFFF"
+  },
+  "radii": {
+    "panel": 16,
+    "control": 10,
+    "pill": 99
+  },
+  "typography": {
+    "title": 30,
+    "body": 18,
+    "small": 15,
+    "weight": 600
+  }
+}

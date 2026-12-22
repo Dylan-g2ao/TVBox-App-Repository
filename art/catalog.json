@@ -1,5 +1,51 @@
 {
   "schemaVersion": 1,
+  "components": [
+    {
+      "id": "forest.fox-runner",
+      "version": 1,
+      "theme": "forest",
+      "kind": "actor",
+      "name": "灵动小狐狸",
+      "tags": ["待机", "行走", "奔跑", "跳跃"],
+      "requires": [],
+      "cover": "forest/fox-runner/cover-v1.png",
+      "coverSha256": "b610f18b1d18c1ea7e3bc988bd81dfabfbf7d4f6db02be913e30e5583617c599"
+    },
+    {
+      "id": "forest.moonlight",
+      "version": 1,
+      "theme": "forest",
+      "kind": "effect",
+      "name": "月夜光照",
+      "tags": ["夜晚", "月光", "冷色调"],
+      "requires": ["forest.clearing", "forest.fern", "forest.butterfly", "forest.mushrooms", "forest.stump", "forest.fawn"],
+      "cover": "forest/moonlight/cover-v1.png",
+      "coverSha256": "803993679428c1e1de186d810b155936269ecbe905f8fec8d37a49a993d637d6"
+    },
+    {
+      "id": "forest.motes",
+      "version": 1,
+      "theme": "forest",
+      "kind": "effect",
+      "name": "环境光点",
+      "tags": ["漂浮", "微光", "萤火虫"],
+      "requires": ["forest.clearing", "forest.fern", "forest.butterfly", "forest.mushrooms", "forest.stump", "forest.fawn"],
+      "cover": "forest/motes/cover-v1.png",
+      "coverSha256": "27b87eb62998f28b222409d4929fe2aa5fa2ce57042b4bdb5b904184d6b2cdf9"
+    },
+    {
+      "id": "forest.grove",
+      "version": 1,
+      "theme": "forest",
+      "kind": "scene",
+      "name": "林间溪谷",
+      "tags": ["林间草地", "溪流", "日夜切换", "景深"],
+      "requires": ["forest.clearing", "forest.fern", "forest.butterfly", "forest.mushrooms", "forest.stump", "forest.fawn"],
+      "cover": "forest/grove/cover-v1.png",
+      "coverSha256": "6d628f0fc557af692af79810657abc01ce49fe2c7433a218fa661e63baf91b3a"
+    }
+  ],
   "assets": [
     {
       "id": "pond.lotus",

@@ -829,6 +829,249 @@
       "theme": "snow",
       "themeName": "雪地",
       "role": "foreground"
+    },
+    {
+      "id": "volcano.caldera",
+      "version": 1,
+      "name": "熔岩火山",
+      "sha256": "8f083a57668329e10df7f6f03f0e5743070dd19f444db1bf452b3f773f8a1f08",
+      "theme": "volcano",
+      "themeName": "火山",
+      "role": "background"
+    },
+    {
+      "id": "volcano.hero",
+      "version": 1,
+      "name": "熔岩石灵",
+      "sha256": "45e2f9112189d88a1a095a882eb56ec17325f0b2a70fdf6650e6e391bc7110f8",
+      "theme": "volcano",
+      "themeName": "火山",
+      "role": "character",
+      "facing": "right",
+      "pose": "floating",
+      "suitableFor": [
+        "floating",
+        "flying",
+        "idle"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
+    },
+    {
+      "id": "volcano.firegem",
+      "version": 1,
+      "name": "焰心宝石",
+      "sha256": "5866a78f63d7939511243c54404f28f583f10da2e81b43095f89ebc1d6d7936c",
+      "theme": "volcano",
+      "themeName": "火山",
+      "role": "prop"
+    },
+    {
+      "id": "volcano.drake",
+      "version": 1,
+      "name": "赤翼幼龙",
+      "sha256": "4ff520ef314c472752c7be958393370a5bdc84b819edc26c579d126d2b653369",
+      "theme": "volcano",
+      "themeName": "火山",
+      "role": "character",
+      "facing": "left",
+      "pose": "flying",
+      "suitableFor": [
+        "flying",
+        "decoration"
+      ]
+    },
+    {
+      "id": "volcano.obsidian",
+      "version": 1,
+      "name": "黑曜岩",
+      "sha256": "5fc8269adafe7f8aebe48720613b57cd3af85d360595a04abba9decb24bf23ca",
+      "theme": "volcano",
+      "themeName": "火山",
+      "role": "foreground"
+    },
+    {
+      "id": "volcano.firebloom",
+      "version": 1,
+      "name": "火焰花",
+      "sha256": "fea92a2f65650771e227377e91b520047df3544a194e3c103b96f7959df7d62b",
+      "theme": "volcano",
+      "themeName": "火山",
+      "role": "foreground"
+    },
+    {
+      "id": "volcano.geode",
+      "version": 1,
+      "name": "熔金晶洞",
+      "sha256": "377fee921eb72717fb991a20d89733fb1245ea9fb013c07e696df33c23bb2125",
+      "theme": "volcano",
+      "themeName": "火山",
+      "role": "prop"
+    },
+    {
+      "id": "cave.grotto",
+      "version": 1,
+      "name": "晶石洞穴",
+      "sha256": "69baeb28dd3a6e8d0d9b97dba98f2c741b0f0860df4b22e05328e0d36e18f453",
+      "theme": "cave",
+      "themeName": "洞穴",
+      "role": "background"
+    },
+    {
+      "id": "cave.hero",
+      "version": 1,
+      "name": "探矿小蝙蝠",
+      "sha256": "fb3fdc7a98c3cbefe7a8bb9322605d83e4c9c927398b73ce97425a6b38609425",
+      "theme": "cave",
+      "themeName": "洞穴",
+      "role": "character",
+      "facing": "right",
+      "pose": "flying",
+      "suitableFor": [
+        "flying",
+        "floating",
+        "idle"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
+    },
+    {
+      "id": "cave.prism",
+      "version": 1,
+      "name": "棱光水晶",
+      "sha256": "1f0a93f7f256f208a652f918a70fb86c28c5bff51f186d2654702a8e4d8d9dbf",
+      "theme": "cave",
+      "themeName": "洞穴",
+      "role": "prop"
+    },
+    {
+      "id": "cave.bat",
+      "version": 1,
+      "name": "紫翼蝙蝠",
+      "sha256": "2390a51f0f9494942845065ad853185498a26b6df862e3ee42ad710b42d3b658",
+      "theme": "cave",
+      "themeName": "洞穴",
+      "role": "character",
+      "facing": "left",
+      "pose": "flying",
+      "suitableFor": [
+        "flying",
+        "decoration"
+      ]
+    },
+    {
+      "id": "cave.quartz",
+      "version": 1,
+      "name": "蓝晶簇",
+      "sha256": "3a12e4d3da7827de074eb54cd50666d38076f7c5f1da1927f1d8372a8f855de8",
+      "theme": "cave",
+      "themeName": "洞穴",
+      "role": "foreground"
+    },
+    {
+      "id": "cave.shroom",
+      "version": 1,
+      "name": "荧光菇",
+      "sha256": "a85c136f4b4ce4b89e4cef8c8473aab05c661c0228270efe2f33da02a7f1ff79",
+      "theme": "cave",
+      "themeName": "洞穴",
+      "role": "foreground"
+    },
+    {
+      "id": "cave.lantern",
+      "version": 1,
+      "name": "矿灯",
+      "sha256": "fdd350498688a75795e09d4c2af17288c28dce3b70f1ae268bb5a093fe21dbaa",
+      "theme": "cave",
+      "themeName": "洞穴",
+      "role": "prop"
+    },
+    {
+      "id": "candy-world.palace",
+      "version": 1,
+      "name": "糖霜城堡",
+      "sha256": "fcf600e8583050180b9b6d6a93f78004814233d97f6816cc08b34de8d1dfbb21",
+      "theme": "candy-world",
+      "themeName": "糖果王国",
+      "role": "background"
+    },
+    {
+      "id": "candy-world.hero",
+      "version": 1,
+      "name": "飞糖兔",
+      "sha256": "b6de35449820b086d280aee06712f092d8097575a21c8f28e125cba423fa298f",
+      "theme": "candy-world",
+      "themeName": "糖果王国",
+      "role": "character",
+      "facing": "right",
+      "pose": "flying",
+      "suitableFor": [
+        "flying",
+        "floating",
+        "idle"
+      ],
+      "unsuitableFor": [
+        "walking",
+        "running",
+        "jumping"
+      ]
+    },
+    {
+      "id": "candy-world.bonbon",
+      "version": 1,
+      "name": "莓心糖果",
+      "sha256": "bdcbf8f147e8efad4ed3cf14fe70dd57e1cca9bd654d8b6fdf0f4ebc95d008fc",
+      "theme": "candy-world",
+      "themeName": "糖果王国",
+      "role": "prop"
+    },
+    {
+      "id": "candy-world.bee",
+      "version": 1,
+      "name": "蜜糖蜂",
+      "sha256": "7b1b1fa81a4d4ff538139bc51f9b344b43330e02568da0c9f84d7c15f1c3d159",
+      "theme": "candy-world",
+      "themeName": "糖果王国",
+      "role": "character",
+      "facing": "left",
+      "pose": "flying",
+      "suitableFor": [
+        "flying",
+        "decoration"
+      ]
+    },
+    {
+      "id": "candy-world.lollipop",
+      "version": 1,
+      "name": "棒棒糖树",
+      "sha256": "42a19d030aabacd7bd7198f113e16dbdce162340d14777011d41370eb2dd745c",
+      "theme": "candy-world",
+      "themeName": "糖果王国",
+      "role": "foreground"
+    },
+    {
+      "id": "candy-world.cupcake",
+      "version": 1,
+      "name": "草莓纸杯蛋糕",
+      "sha256": "138a2d9127a66d5e7c3482e2c6fc25995ace85d76b3d61d1fb7f97e427dc6357",
+      "theme": "candy-world",
+      "themeName": "糖果王国",
+      "role": "prop"
+    },
+    {
+      "id": "candy-world.macarons",
+      "version": 1,
+      "name": "彩虹马卡龙",
+      "sha256": "a240366ae6ccdc5d0c3b38b6b4d05139044417846c16770040cfad6924429953",
+      "theme": "candy-world",
+      "themeName": "糖果王国",
+      "role": "foreground"
     }
   ]
 }

@@ -55,6 +55,83 @@
       "requires": [],
       "cover": "common/motes/cover-v1.png",
       "coverSha256": "738fd2572417c110b7dcc518f7f0179b4d1611265c69598f3d1318a2be18f84f"
+    },
+    {
+      "id": "common.glow",
+      "version": 1,
+      "theme": "common",
+      "kind": "effect",
+      "name": "呼吸光晕",
+      "tags": ["明暗变化", "目标提示", "宝物发光"],
+      "requires": [],
+      "cover": "common/glow/cover-v1.png",
+      "coverSha256": "68eee5819b54701e5607ccab80d0576db993aac81e8d74cabee0c7cc66f53a3d"
+    },
+    {
+      "id": "common.burst",
+      "version": 1,
+      "theme": "common",
+      "kind": "effect",
+      "name": "星光爆裂",
+      "tags": ["收集成功", "奖励反馈", "星光"],
+      "requires": [],
+      "cover": "common/burst/cover-v1.png",
+      "coverSha256": "e0290e5b306996aadf6b2b74a5a973003376fdafa270c090e9f9e1988306e9ca"
+    },
+    {
+      "id": "common.ripple",
+      "version": 1,
+      "theme": "common",
+      "kind": "effect",
+      "name": "扩散波纹",
+      "tags": ["涟漪", "点击反馈", "冲击波"],
+      "requires": [],
+      "cover": "common/ripple/cover-v1.png",
+      "coverSha256": "0f10971bf12b14f814189a03e9464e66e4232cc57b184963e283a511558d9a03"
+    },
+    {
+      "id": "common.bubbles",
+      "version": 1,
+      "theme": "common",
+      "kind": "effect",
+      "name": "漂浮气泡",
+      "tags": ["气泡", "漂浮", "水下"],
+      "requires": [],
+      "cover": "common/bubbles/cover-v1.png",
+      "coverSha256": "37ef95fe2d3039e42e620974262297089a991b68691f2c9fea5dce21756f29e7"
+    },
+    {
+      "id": "common.trail",
+      "version": 1,
+      "theme": "common",
+      "kind": "effect",
+      "name": "运动拖尾",
+      "tags": ["飞行", "冲刺", "轨迹"],
+      "requires": [],
+      "cover": "common/trail/cover-v1.png",
+      "coverSha256": "cd0104f8b5d140201c01657353f0bb4b579bd380652d84a59f43640bb89ad4df"
+    },
+    {
+      "id": "common.pointer",
+      "version": 1,
+      "theme": "common",
+      "kind": "effect",
+      "name": "动态指示器",
+      "tags": ["光标", "瞄准", "手势"],
+      "requires": [],
+      "cover": "common/pointer/cover-v1.png",
+      "coverSha256": "c1824c5bb74ebe10b1093e4cb79cd98f2bbe5b62be47328b64ec7ccb21ba32f7"
+    },
+    {
+      "id": "common.snow",
+      "version": 1,
+      "theme": "common",
+      "kind": "effect",
+      "name": "飘雪粒子",
+      "tags": ["飘雪", "风向", "冰雪魔法"],
+      "requires": [],
+      "cover": "common/snow/cover-v1.png",
+      "coverSha256": "318e63b0fc035d9f5af42a312fa7ea41091ae6be0548aaf6bd2f6bcaea59f4f0"
     }
   ],
   "assets": [
@@ -197,6 +274,7 @@
     {
       "id": "forest.butterfly",
       "version": 1,
+      "categories": ["common"],
       "name": "蓝闪蝶",
       "sha256": "0a24ca8580d822af05bc9698fe760d4783b0cf7782a0dc589e6d14ab4a15197d",
       "theme": "forest",
@@ -214,6 +292,7 @@
     {
       "id": "forest.mushrooms",
       "version": 1,
+      "categories": ["common"],
       "name": "红伞蘑菇",
       "sha256": "53c45188337bdc5f0510040479e97acaf12a0652bf5bc3bf036d5ee08def0444",
       "theme": "forest",
@@ -304,6 +383,7 @@
     {
       "id": "ocean.shell",
       "version": 1,
+      "categories": ["common"],
       "name": "珍珠贝",
       "sha256": "b30479d3bcae7514dfcecd0796e92676105a5e17541852cac8e7ac60c9528db9",
       "theme": "ocean",
@@ -390,6 +470,7 @@
     {
       "id": "space.moon",
       "version": 1,
+      "categories": ["common"],
       "name": "月球",
       "sha256": "547bc054adfd5c340407409bca528c481ec8ef6952c6dc8ae8ba2c299c9d520e",
       "theme": "space",
@@ -414,6 +495,7 @@
     {
       "id": "space.star",
       "version": 1,
+      "categories": ["common"],
       "name": "金色星星",
       "sha256": "cb973707c6b47906485359425fcd9dbb6289d2bf0c9d7e10deb4224886f534b9",
       "theme": "space",
@@ -527,6 +609,7 @@
     {
       "id": "desert.chest",
       "version": 1,
+      "categories": ["common"],
       "name": "黄金宝箱",
       "sha256": "7ef320e39469d3faf350a66287084f2b65e7c2e663ac4fb20722de54992df31c",
       "theme": "desert",
@@ -688,6 +771,7 @@
     {
       "id": "snow.crystal",
       "version": 1,
+      "categories": ["common"],
       "name": "冰晶",
       "sha256": "99aabea62afaef31e357c790f316387420b3796eb919d093abe4dd0a03bc2122",
       "theme": "snow",
@@ -697,6 +781,7 @@
     {
       "id": "snow.lantern",
       "version": 1,
+      "categories": ["common"],
       "name": "提灯",
       "sha256": "0eb7fdf45261e4910562fbfa7f415478c686ea3f020e1ef7ed9b0154b0195024",
       "theme": "snow",

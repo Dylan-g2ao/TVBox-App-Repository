@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "classic-wood",
+      "name": "原木",
+      "description": "暖木棋盘、深松绿背景和琥珀色强调",
+      "background": "#112a28",
+      "accent": "#f5c778",
+      "preview": "previews/classic-wood.png"
+    },
+    {
+      "id": "oriental-ink",
+      "name": "东方水墨",
+      "description": "浅色宣纸、青灰山影和墨绿强调",
+      "background": "#e2e8db",
+      "accent": "#14615b",
+      "preview": "previews/oriental-ink.png"
+    },
+    {
+      "id": "chinese-classic",
+      "name": "古典国风",
+      "description": "朱红底色、暖金高光和檀木棋盘",
+      "background": "#46151c",
+      "accent": "#f9cf73",
+      "preview": "previews/chinese-classic.png"
+    }
+  ],
+  "components": [
+    {
+      "id": "grid-board",
+      "name": "交点棋盘",
+      "props": [
+        "size"
+      ],
+      "path": "board.js"
+    },
+    {
+      "id": "stone",
+      "name": "黑白棋子",
+      "props": [
+        "size",
+        "x",
+        "y",
+        "player"
+      ],
+      "path": "board.js"
+    },
+    {
+      "id": "cursor",
+      "name": "落点光标",
+      "props": [
+        "size",
+        "x",
+        "y"
+      ],
+      "path": "board.js"
+    },
+    {
+      "id": "last-move",
+      "name": "上一手标记",
+      "props": [
+        "size",
+        "x",
+        "y"
+      ],
+      "path": "board.js"
+    },
+    {
+      "id": "legal-moves",
+      "name": "可落点标记",
+      "props": [
+        "size",
+        "points"
+      ],
+      "path": "board.js"
+    },
+    {
+      "id": "player-panel",
+      "name": "棋手面板",
+      "props": [
+        "player",
+        "label",
+        "active",
+        "ms"
+      ],
+      "path": "board.js"
+    },
+    {
+      "id": "game-clock",
+      "name": "对局时钟",
+      "props": [
+        "ms"
+      ],
+      "path": "board.js"
+    },
+    {
+      "id": "result-dialog",
+      "name": "对局弹窗",
+      "props": [
+        "title",
+        "message",
+        "confirmLabel",
+        "cancelLabel"
+      ],
+      "path": "board.js"
+    },
+    {
+      "id": "xiangqi-board",
+      "name": "中国象棋棋盘",
+      "props": [
+        "theme",
+        "pieces"
+      ],
+      "path": "xiangqi.js"
+    },
+    {
+      "id": "xiangqi-piece",
+      "name": "中国象棋棋子",
+      "props": [
+        "theme",
+        "side",
+        "label"
+      ],
+      "path": "xiangqi.js"
+    }
+  ],
+  "engines": [
+    {
+      "id": "gomoku",
+      "name": "五子棋",
+      "version": 1,
+      "path": "gomoku.js",
+      "sizes": [
+        9,
+        13,
+        15,
+        19
+      ],
+      "rules": [
+        "freestyle",
+        "exact-five"
+      ],
+      "modes": [
+        "local",
+        "cpu"
+      ]
+    }
+  ],
+  "runtime": [
+    {
+      "path": "board.css",
+      "sha256": "15f430cc19059b0a9547d3a4b42a8d3ad2077510fb551d2b359d646d232cea8f"
+    },
+    {
+      "path": "gomoku.js",
+      "sha256": "583f4f5edb0e62a3968ae957774c01e1b40863e4d219924237bf79d0e99a229c"
+    },
+    {
+      "path": "board.js",
+      "sha256": "7f7e7dd0fc46b654c7ef3a62e504a009f72219b820a0289c6eb7929beebf0b06"
+    },
+    {
+      "path": "mount.js",
+      "sha256": "357380f45d83881c5e9270139ce022d8762373bbdb9e5057a25d1f6e778370e2"
+    },
+    {
+      "path": "xiangqi.js",
+      "sha256": "1a7f35420978f79741c6cbc1ba9895fdc0c02176e1a8e12fa0675427c46a4c05"
+    }
+  ]
+}

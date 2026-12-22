@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'">
+  <title>五子棋 · TVBox 棋类资源库</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="play.js"></script>
+</head>
+<body class="gallery">
+  <main class="shelf">
+    <header class="intro">
+      <div>
+        <div class="brand">
+          <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="5" fill="#19483e"/>
+            <path d="M0 11H32M0 21H32M11 0V32M21 0V32" fill="none" stroke="#fcf8eb" opacity=".48"/>
+            <circle cx="11" cy="11" r="5" fill="#f8c77a"/><circle cx="21" cy="21" r="5" fill="#fffdf4"/>
+          </svg>
+          TVBox <span>棋类资源库</span>
+        </div>
+        <h1>五子棋<span aria-hidden="true">弈</span></h1>
+      </div>
+      <div class="settings">
+        <div>
+          <div class="label" id="sizeLabel">棋盘路数</div>
+          <div class="options" role="group" aria-labelledby="sizeLabel">
+            <button data-size="9" aria-pressed="false">9</button>
+            <button data-size="13" aria-pressed="false">13</button>
+            <button data-size="15" aria-pressed="true">15</button>
+            <button data-size="19" aria-pressed="false">19</button>
+          </div>
+        </div>
+        <div>
+          <div class="label" id="ruleLabel">获胜条件</div>
+          <div class="options" role="group" aria-labelledby="ruleLabel">
+            <button data-rule="freestyle" aria-pressed="true">五连及以上</button>
+            <button data-rule="exact-five" aria-pressed="false">恰好五连</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="themes" aria-label="选择主题和对弈模式">
+      <article class="wood">
+        <img src="previews/classic-wood.png" alt="松绿色背景上的暖木棋盘" width="960" height="540">
+        <div class="caption">
+          <h2>原木<span class="chips" aria-hidden="true"></span></h2>
+          <div class="modes">
+            <a aria-label="原木双人对弈" href="play.html?theme=classic-wood&amp;mode=local">双人对弈</a>
+            <a aria-label="原木人机对弈" href="play.html?theme=classic-wood&amp;mode=cpu">人机对弈</a>
+          </div>
+        </div>
+      </article>
+      <article class="ink">
+        <img src="previews/oriental-ink.png" alt="宣纸和青灰山影映衬的浅色棋盘" width="960" height="540">
+        <div class="caption">
+          <h2>东方水墨<span class="chips" aria-hidden="true"></span></h2>
+          <div class="modes">
+            <a aria-label="东方水墨双人对弈" href="play.html?theme=oriental-ink&amp;mode=local">双人对弈</a>
+            <a aria-label="东方水墨人机对弈" href="play.html?theme=oriental-ink&amp;mode=cpu">人机对弈</a>
+          </div>
+        </div>
+      </article>
+      <article class="classic">
+        <img src="previews/chinese-classic.png" alt="朱红底色和金色装饰的檀木棋盘" width="960" height="540">
+        <div class="caption">
+          <h2>古典国风<span class="chips" aria-hidden="true"></span></h2>
+          <div class="modes">
+            <a aria-label="古典国风双人对弈" href="play.html?theme=chinese-classic&amp;mode=local">双人对弈</a>
+            <a aria-label="古典国风人机对弈" href="play.html?theme=chinese-classic&amp;mode=cpu">人机对弈</a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <footer class="instructions">
+      <div><span><kbd>方向键</kbd> 移动</span><span><kbd>确认</kbd> 选择或落子</span><span>棋盘右边界再按 <kbd>→</kbd> 进入菜单</span></div>
+      <p>黑方先行，人机对弈时你执黑。</p>
+    </footer>
+  </main>
+</body>
+</html>

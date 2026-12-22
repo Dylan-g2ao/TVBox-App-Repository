@@ -1,4 +1,5 @@
-// Run from any directory with Node.js 18+. Only the two derived files are written.
+// Run from any directory with Node.js 18+. Generates both catalogs and the main preview data.
+import { extension } from '../board-game/build.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -117,6 +118,7 @@ function output(path, content) {
 
 const payload = JSON.stringify(data).replace(/[<>&\u2028\u2029]/g,
   c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+catalog.extensions = [extension];
 output('catalog.json', JSON.stringify(catalog, null, 2) + '\n');
 output('preview/data.js', `window.TVBOX_UI_DATA = ${payload};\n`);
 console.log(`${check ? 'Verified' : 'Built'} ${data.themes.length} themes and ${data.components.length} components`);

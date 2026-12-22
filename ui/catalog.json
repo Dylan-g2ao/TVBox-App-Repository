@@ -123,5 +123,13 @@
       "path": "components/toast/v1.json",
       "sha256": "040b69c71c81000ebcc0107c792779e999b523e37dabce6f9e5f6d81ca300c8a"
     }
+  ],
+  "extensions": [
+    {
+      "id": "board-game",
+      "version": 1,
+      "path": "board-game/catalog.json",
+      "sha256": "5b1a58e53ae58282e11a9295424e3a3b871f91c2a4a2197b286c348848b8f369"
+    }
   ]
 }

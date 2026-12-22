@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN" data-tvbox-gomoku="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'">
+  <title>五子棋 · TVBox</title>
+  <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gomoku.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body class="playing">
+  <main data-gomoku-root></main>
+  <footer class="return">
+    <a href="index.html" id="home">← 返回图库</a>
+    <span>右边界按 → 或 Esc 进入菜单，按 ↓ 返回图库</span>
+  </footer>
+</body>
+</html>

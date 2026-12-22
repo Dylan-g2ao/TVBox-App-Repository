@@ -132,6 +132,39 @@
       "requires": [],
       "cover": "common/snow/cover-v1.png",
       "coverSha256": "318e63b0fc035d9f5af42a312fa7ea41091ae6be0548aaf6bd2f6bcaea59f4f0"
+    },
+    {
+      "id": "common.scout",
+      "version": 1,
+      "theme": "common",
+      "kind": "actor",
+      "name": "栗栗",
+      "tags": ["小熊猫", "探险家", "陆地", "待机", "步行", "奔跑", "跳跃"],
+      "requires": [],
+      "cover": "common/scout/cover-v1.png",
+      "coverSha256": "e516be12c4bb573b88d2cacf7e759d854e5d431cec3dc8ec142db80d4dc81b32"
+    },
+    {
+      "id": "common.swift",
+      "version": 1,
+      "theme": "common",
+      "kind": "actor",
+      "name": "星翎",
+      "tags": ["飞行机器人", "天空", "悬停", "飞行", "冲刺", "刹停"],
+      "requires": [],
+      "cover": "common/swift/cover-v1.png",
+      "coverSha256": "2dd6278f4f4dbe184c9ce51e7995d87cce647eba36fa9144f1bfbd6aa10816b5"
+    },
+    {
+      "id": "common.diver",
+      "version": 1,
+      "theme": "common",
+      "kind": "actor",
+      "name": "泡芙",
+      "tags": ["小海獭", "水下", "漂浮", "游泳", "加速", "下潜"],
+      "requires": [],
+      "cover": "common/diver/cover-v1.png",
+      "coverSha256": "df8471a94838efa2f650d6bff37d7b03f23743ca99eedbafbfe2983dbe5d66ab"
     }
   ],
   "assets": [

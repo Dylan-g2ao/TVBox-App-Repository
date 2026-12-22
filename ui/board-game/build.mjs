@@ -27,7 +27,8 @@ const components = [
 ].map(([id, name, props]) => ({id, name, props: props.split(' '),
   path: id.startsWith('xiangqi-') ? 'xiangqi.js' : 'board.js'}));
 const engines = [{id:'gomoku', name:'五子棋', version:1, path:'gomoku.js',
-  sizes:[9,13,15,19], rules:['freestyle','exact-five'], modes:['local','cpu']}];
+  sizes:[15], origin:'bottom-left', center:'H8', stars:['D4','D12','L4','L12'],
+  rules:['freestyle','exact-five'], modes:['local','cpu']}];
 const catalog = JSON.stringify({schemaVersion:1, themes, components, engines, runtime}, null, 2) + '\n';
 if (process.argv.includes('--check')) {
   assert.equal(read('catalog.json'), catalog, 'Run node ui/tools/build.mjs to refresh the board catalog');

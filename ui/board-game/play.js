@@ -4,14 +4,12 @@
   const choose = (key, choices) => choices.includes(params.get(key)) ? params.get(key) : choices[0];
   const theme = choose('theme', ['classic-wood', 'oriental-ink', 'chinese-classic']);
   const mode = choose('mode', ['local', 'cpu']);
-  let size = choose('size', ['15', '9', '13', '19']);
   let rule = choose('rule', ['freestyle', 'exact-five']);
   const selection = 'theme=' + theme + '&mode=' + mode;
-  const options = () => (size === '15' ? '' : '&size=' + size) +
-    (rule === 'freestyle' ? '' : '&rule=' + rule);
+  const options = () => rule === 'freestyle' ? '' : '&rule=' + rule;
   const root = document.querySelector('[data-gomoku-root]');
   if (root) {
-    TVBoard.mount(root, {theme, mode, size:Number(size), rule});
+    TVBoard.mount(root, {theme, mode, size:15, rule});
     const grid = root.querySelector('[data-gomoku-grid]');
     const home = document.getElementById('home');
     home.href = 'index.html?' + selection + options();
@@ -43,12 +41,10 @@
   const links = Array.from(document.querySelectorAll('.modes a'));
   const paths = links.map(a => a.getAttribute('href'));
   function update() {
-    buttons.forEach(button => button.setAttribute('aria-pressed',
-      button.dataset.size === size || button.dataset.rule === rule));
+    buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.rule === rule));
     links.forEach((a, i) => { a.href = paths[i] + options(); });
   }
   buttons.forEach(button => button.addEventListener('click', () => {
-    size = button.dataset.size || size;
     rule = button.dataset.rule || rule;
     update();
   }));

@@ -27,7 +27,8 @@
         return {x: (x + 1) * cell, y: (y + 1) * cell};
       },
       label(x, y) {
-        return String.fromCharCode(65 + x) + (y + 1);
+        // Screen coordinates grow downward. Board ranks start at the bottom.
+        return String.fromCharCode(65 + x) + (size - y);
       },
       pick(rect, clientX, clientY) {
         const index = (offset, length) => Math.round(offset / (length * cell)) - 1;
@@ -70,7 +71,7 @@
     for (let i = 0; i < size; i++) {
       paths += 'M0 ' + i + 'H' + (size-1) + 'M' + i + ' 0V' + (size-1);
       labels += '<text x="' + i + '" y="-.57">' + String.fromCharCode(65+i) + '</text>' +
-        '<text x="-.59" y="' + i + '">' + (i+1) + '</text>';
+        '<text x="-.59" y="' + i + '">' + (size-i) + '</text>';
     }
     // A handful of paths create naturally varying grain without bitmap assets or filters.
     let grain = '';
@@ -218,6 +219,7 @@
 
   function mount(root, {theme: palette, title='五子棋', size=15, mode='local', rule='freestyle'} = {}) {
     if (!host.TVGomoku) throw new Error('缺少 TVGomoku 规则引擎');
+    if (size !== 15) throw new RangeError('五子棋使用标准 15 路棋盘');
     if (mode !== 'local' && mode !== 'cpu') throw new RangeError('不支持的对局模式');
     const game = host.TVGomoku.create({size, rule});
     const geo = geometry(size);

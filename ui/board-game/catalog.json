@@ -132,10 +132,15 @@
       "version": 1,
       "path": "gomoku.js",
       "sizes": [
-        9,
-        13,
-        15,
-        19
+        15
+      ],
+      "origin": "bottom-left",
+      "center": "H8",
+      "stars": [
+        "D4",
+        "D12",
+        "L4",
+        "L12"
       ],
       "rules": [
         "freestyle",
@@ -158,11 +163,11 @@
     },
     {
       "path": "board.js",
-      "sha256": "7f7e7dd0fc46b654c7ef3a62e504a009f72219b820a0289c6eb7929beebf0b06"
+      "sha256": "2d6fe39e6cc59118e89e9ae822631dcc256222487dea0f51949246dcd1560440"
     },
     {
       "path": "mount.js",
-      "sha256": "357380f45d83881c5e9270139ce022d8762373bbdb9e5057a25d1f6e778370e2"
+      "sha256": "3b1d7affe8ee0994833843553d02238f1b6a97ff905878e537daff740c2fea35"
     },
     {
       "path": "xiangqi.js",

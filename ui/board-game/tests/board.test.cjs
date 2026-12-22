@@ -20,6 +20,9 @@ test('15-line board centers, edge intersections and clicks agree at non-integer 
     assert.equal(view.pick(rect,499,50),null);
     assert.equal(view.pick({...rect,width:0},270,30),null);
     assert.equal(view.label(7,7),'H8');
+    assert.equal(view.label(0,14),'A1');
+    assert.equal(view.label(14,0),'O15');
+    assert.deepEqual(view.stars.map(p=>view.label(p.x,p.y)).sort(),['D12','D4','H8','L12','L4']);
     assert.throws(()=>view.point(15,7),RangeError);
 });
 
@@ -71,7 +74,7 @@ test('mount refuses an unavailable rules engine or unknown game variant before r
     globalThis.TVGomoku=require('../gomoku.js');
     try {
         assert.throws(()=>board.mount({}, {mode:'custom'}),RangeError);
-        assert.throws(()=>board.mount({}, {size:12}),RangeError);
+        for (const size of [9,12,13,19]) assert.throws(()=>board.mount({}, {size}),RangeError);
     } finally {
         delete globalThis.TVGomoku;
     }
@@ -144,17 +147,17 @@ test('standalone board pages fit the viewport without the default body margin',(
 });
 
 test('D-pad only remotes can enter and leave the menu without a Back key or wrapping the cursor',()=>{
-    const game=mounted({size:9});
+    const game=mounted({size:15});
     const grid=game.document.activeElement;
-    for(let i=0;i<5;i++) game.press('ArrowRight',i>0);
-    assert.equal(game.controller.snapshot().cursor.x,8);
+    for(let i=0;i<8;i++) game.press('ArrowRight',i>0);
+    assert.equal(game.controller.snapshot().cursor.x,14);
     assert.ok(game.document.activeElement===grid);
     game.press('ArrowRight');
     assert.equal(game.document.activeElement.dataset.gomokuAction,'hint');
     game.press('ArrowLeft');
     assert.ok(game.document.activeElement===grid);
     game.press('ArrowLeft');
-    assert.equal(game.controller.snapshot().cursor.x,7);
+    assert.equal(game.controller.snapshot().cursor.x,13);
     game.press('Escape');
     assert.equal(game.document.activeElement.dataset.gomokuAction,'hint');
     game.press('Backspace');

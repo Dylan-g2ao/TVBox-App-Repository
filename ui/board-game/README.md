@@ -1,6 +1,6 @@
 # TVBox 棋类游戏
 
-下载整个 [ui 目录](../)，在浏览器打开 [棋类图库](index.html)。选择棋盘路数和获胜条件，再选择主题与双人或人机对弈。对局、计时和提示均可离线使用。
+下载整个 [ui 目录](../)，在浏览器打开 [棋类图库](index.html)。选择获胜条件、主题与双人或人机对弈。对局、计时和提示均可离线使用。
 
 | 原木 · `classic-wood` | 东方水墨 · `oriental-ink` | 古典国风 · `chinese-classic` |
 | --- | --- | --- |
@@ -9,7 +9,8 @@
 ## 操作与规则
 
 - 方向键移动一格，确认键落子。光标在右边界时松开并再按右键进入菜单，首项按左键返回。键盘也可按 Esc。鼠标和触屏可直接选择交点。
-- 支持 9、13、15、19 路，默认 15 路。黑先，黑白轮流落子。越界、重复占位和终局后落子均无效。满盘无人获胜为和棋。
+- 五子棋按[《中国五子棋竞赛规则（2025 年版）》第 1 条](https://www.sport.gov.cn/qpzx/n27319064/n27319033/c29229339/part/29229549.pdf#page=3)绘制标准 15 路棋盘，共 225 个交点。左下角 A1，右上角 O15，天元 H8，四个星位 D4、D12、L4、L12。
+- 黑先，黑白轮流落子。越界、重复占位和终局后落子均无效。满盘无人获胜为和棋。
 - 默认 `freestyle` 横、竖或两条斜线任一方向连续五子及以上获胜。`exact-five` 要求恰好五子，六连或更长的连线本身不获胜。两种规则均无禁手。
 - `local` 为同屏双人，悔棋撤回最后一手。`cpu` 为玩家执黑，电脑执白。电脑优先尝试获胜、封堵对方，再根据局部连子和开放端选择交点。人机悔棋退回到玩家上次落子前。提示只移动光标，时钟记录累计用时。
 - 重开需要确认。终局后可查看棋盘或再来一局。图库试玩时在操作栏按下键可选中返回图库。
@@ -32,14 +33,14 @@
   <script src="board.js"></script>
   <script>
     const controller = TVBoard.mount(document.querySelector('main'), {
-      title:'竹影', theme:'oriental-ink', size:13, mode:'cpu', rule:'exact-five'
+      title:'竹影', theme:'oriental-ink', size:15, mode:'cpu', rule:'exact-five'
     });
   </script>
 </body>
 </html>
 ```
 
-用 `controller.snapshot()` 读取局面和光标，用 `controller.destroy()` 释放按键监听和定时器。生成服务也可在 html 根元素上设置 `data-gomoku-theme`、`data-gomoku-size`、`data-gomoku-mode`、`data-gomoku-rule` 和 `data-gomoku-title`，再按顺序内联 [样式](board.css)、[引擎](gomoku.js)、[组件](board.js) 和 [自动挂载](mount.js)。所有运行文件使用 UTF-8 编码和 LF 换行。
+用 `controller.snapshot()` 读取局面和光标，用 `controller.destroy()` 释放按键监听和定时器。生成服务也可在 html 根元素上设置 `data-gomoku-theme`、`data-gomoku-mode`、`data-gomoku-rule` 和 `data-gomoku-title`，再按顺序内联 [样式](board.css)、[引擎](gomoku.js)、[组件](board.js) 和 [自动挂载](mount.js)。五子棋挂载固定为 15 路。底层交点组件和规则计算接口保留对旧棋局数据的兼容。所有运行文件使用 UTF-8 编码和 LF 换行。
 
 ## 复用组件
 

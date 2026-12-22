@@ -45,6 +45,7 @@ body {
   border-radius:.51em; font-size:.96em; font-variant-numeric:tabular-nums;
 }
 .options button:hover,.modes a:hover { background:#dce9dc }
+.geometry { padding:.7em .9em; font-weight:600; color:#204a40 }
 .options [aria-pressed=true],.options [aria-pressed=true]:hover { background:#204a40; color:#fffcf2 }
 .themes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.22em }
 .wood { --base:#194039; --wood:#dfa356; --accent:#f7cc79 }

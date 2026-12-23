@@ -1,0 +1,9 @@
+{
+  "id": "layout.immersive",
+  "name": "全屏沉浸",
+  "version": 1,
+  "description": "画布、图像或视频铺满主区，标题和操作浮在安全区内，适合游戏和全景展示。",
+  "requiredSlots": ["content"],
+  "optionalSlots": ["header", "actions"],
+  "focus": "方向键在浮层操作间移动，游戏可用独立按键区。"
+}

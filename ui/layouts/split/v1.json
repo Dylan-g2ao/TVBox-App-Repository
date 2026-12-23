@@ -1,0 +1,9 @@
+{
+  "id": "layout.split",
+  "name": "左右分栏",
+  "version": 1,
+  "description": "左侧主内容占三份，右侧详情或操作占两份，适合音乐播放和图文介绍。",
+  "requiredSlots": ["content", "aside"],
+  "optionalSlots": ["header", "actions"],
+  "focus": "左右键跨栏，上下键在栏内移动，返回时记住该栏焦点。"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "layout.carousel",
+  "name": "横向轮播",
+  "version": 1,
+  "description": "主区横排，同屏展示三项，按卡片吸附滚动，适合相册、影片和绘本。",
+  "requiredSlots": ["content"],
+  "optionalSlots": ["header", "actions"],
+  "focus": "左右切换卡片并滚动到可见位置，上下进入标题或操作区。"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "layout.grid",
+  "name": "卡片网格",
+  "version": 1,
+  "description": "主区每行三张等宽卡片，按行排放同级入口，适合工具箱和课程选择。",
+  "requiredSlots": ["content"],
+  "optionalSlots": ["header", "actions"],
+  "focus": "左右选择邻项，上下优先同列，跳过禁用项。"
+}

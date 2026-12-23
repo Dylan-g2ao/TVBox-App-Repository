@@ -1,0 +1,9 @@
+{
+  "id": "layout.list",
+  "name": "信息列表",
+  "version": 1,
+  "description": "主区按阅读顺序纵向排列，长内容在列表内滚动，适合日程、待办和设置。",
+  "requiredSlots": ["content"],
+  "optionalSlots": ["header", "actions"],
+  "focus": "上下逐项选择，列表跟随焦点滚动，到末项后可进入操作区。"
+}

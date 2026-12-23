@@ -1,0 +1,151 @@
+/* Scene-specific artwork. Slot geometry, spacing and TV scale come from v1.css. */
+body { --u:var(--tvl-unit); --g:var(--tvl-gap); --s:var(--tvl-space); background:var(--tv-background) }
+.picture, .picture svg, .checkmark svg, .clock-face svg { display:block; width:100%; height:100% }
+header .back .picture { width:1.1em; height:1.1em }
+header button.back { padding:.4em .95em .4em .55em; gap:.18em; background:transparent }
+header .tvl-title { margin-right:auto }
+main[data-tv-layout] button.tv-button:not(.tile,.postcard,.tool) { border-radius:calc(var(--u)*13); min-width:calc(var(--u)*100) }
+main[data-tv-layout] button:focus { outline:calc(3 * var(--u)) solid var(--tv-focus); outline-offset:calc(2 * var(--u)) }
+header [data-ui] { font-size:var(--tvl-small) }
+body.gallery { background-image:radial-gradient(ellipse at top left,#20385c,transparent 70%) }
+.brand,.tile-title,.row { display:flex; align-items:center; gap:var(--s) }
+.brand { color:var(--tv-accent); font-weight:700; letter-spacing:.02em }
+.brand .picture { width:1.5em; height:1.5em }
+.gallery .tvl-title { font-size:calc(27 * var(--u)); line-height:1.4; margin-left:auto; margin-right:0 }
+.gallery main[data-tv-layout] > [data-tv-slot="content"] { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)) }
+.gallery main[data-tv-layout] > [data-tv-slot="actions"] { justify-content:space-between }
+.gallery [data-tv-slot="actions"] button { font-size:var(--tvl-small) }
+button.tile { position:relative; flex-direction:column; align-items:flex-start; justify-content:flex-end; gap:.1em;
+  border-radius:var(--g); border:0; overflow:hidden; padding:.65em .85em; color:#fff; text-align:left }
+button.tile:first-child { grid-column:span 2 }
+.tile .mini { position:absolute; inset:0 0 40%; display:grid; place-content:center; overflow:hidden; background:#172742 }
+.mini>svg { position:absolute; inset:0; width:100%; height:100% }
+.tile>.mini>i { display:block }
+.tile[data-demo="center"] .mini b { position:relative; font-size:1.1em; display:grid; place-items:center; border-radius:50%;
+  color:#153822; background:#fcfff3; width:4em; aspect-ratio:1; border:.14em solid #145733; box-shadow:0 0 0 .13em #fcfff3 }
+.tile[data-demo="split"] .mini { background:linear-gradient(125deg,#663a46,#201c33) }
+.tile[data-demo="split"] .mini span { width:4.2em; height:4.2em; position:relative; z-index:1; transform:translateX(-22%) }
+.tile[data-demo="split"] .mini span svg { width:100%; height:100%; border-radius:.2em }
+.tile[data-demo="split"] .mini i { position:absolute; top:50%; left:50%; width:4em; aspect-ratio:1; transform:translate(-22%,-50%);
+  border-radius:50%; background:radial-gradient(circle,#f28b71 0 23%,transparent 24%),repeating-radial-gradient(circle,#0d1021 0 2px,#394059 2px 3px) }
+.tile[data-demo="grid"] .mini { grid-template-columns:repeat(3,1.8em); gap:.45em; background:#312344 }
+.tile[data-demo="grid"] i { aspect-ratio:1; border-radius:24%; background:#a5e9bd; color:#1b1734; padding:.27em }
+.tile[data-demo="grid"] i:nth-child(2n) { background:#abceff }
+.tile[data-demo="grid"] i:nth-child(3n) { background:#ffca8c }
+.tile[data-demo="dashboard"] .mini { grid-template-columns:repeat(3,2.5em); gap:.33em; background:#bed3f3 }
+.tile[data-demo="dashboard"] .mini b { grid-row:span 2; background:linear-gradient(#ffe9b5,#96bcce); display:grid;
+  place-items:center; color:#142945; border-radius:.4em }
+.tile[data-demo="dashboard"] i { height:1.75em; background:#fff; border-radius:.3em; padding:.5em .38em }
+.tile[data-demo="dashboard"] i::before { content:""; display:block; width:64%; height:.25em; background:#798cd7; box-shadow:0 .5em #bcd2ea }
+.tile[data-demo="carousel"] .mini { background:#f4c591; display:flex; justify-content:center;align-items:center;gap:.35em }
+.tile[data-demo="carousel"] i { width:26%; height:70%; padding:.2em .2em .55em; background:#fff8e6; border-radius:.3em }
+.tile[data-demo="carousel"] i svg { width:100%; height:100%; border-radius:.15em }
+.tile[data-demo="list"] .mini { background:#afcebd; gap:.36em }
+.tile[data-demo="list"] i { border-radius:.3em; background:#fafff3; width:7em; height:1em; padding:.35em .5em }
+.tile[data-demo="list"] i::before { content:""; display:block; background:#81ae9c; width:3em; height:.3em; border-radius:.25em }
+.tile[data-demo="list"] i::after { content:""; display:block; background:#196444; width:.55em; height:.55em; margin:-.43em 0 0 auto; border-radius:50% }
+.tile-title,.tile-label { z-index:2 }
+.tile-title { font-size:calc(20 * var(--u)); letter-spacing:.02em }
+.tile-title .picture { width:1.2em; height:1.2em }
+.tile-label { color:#dbe9ff; font-size:var(--tvl-small) }
+.tile:hover .tile-title { text-decoration:underline }
+.tile:first-child .tile-title { font-size:calc(22 * var(--u)) }
+
+/* A reading timer in a quiet, layered valley. */
+body.center { background:var(--tv-background); isolation:isolate }
+.vista { position:fixed; inset:0; display:block; z-index:-1; opacity:.5; mask-image:linear-gradient(transparent 0%,#000 100%) }
+.vista svg,.night svg { display:block; width:100%; height:100% }
+.dial { position:relative; display:grid; place-items:center; align-content:center; gap:var(--s);
+  width:min(320 * var(--u),59vh); aspect-ratio:1; border-radius:50%; background:var(--tv-surface);
+  box-shadow:0 .8em 3em #163e3324; color:var(--tv-text) }
+.dial>.picture { position:absolute; inset:0; transform:rotate(-90deg); fill:none; stroke:var(--tv-track); stroke-width:4 }
+.dial .rim { stroke:var(--tv-accent); stroke-linecap:round }
+.dial .clock-face { display:block; width:2em; height:2em; color:var(--tv-accent) }
+.dial .tvl-value { letter-spacing:-.045em }
+
+/* Album jacket and record. */
+.split { background-image:radial-gradient(ellipse at 28% 45%,#66394966,transparent 70%) }
+.split main[data-tv-layout] > [data-tv-slot="content"] { display:grid; place-items:center; position:relative }
+.cover,.vinyl { grid-area:1 / 1; width:min(70%,64vh); aspect-ratio:1; position:relative; box-shadow:0 1em 2.5em #0005 }
+.cover { transform:translateX(-17%); border-radius:.4em; overflow:hidden }
+.cover::before { content:""; position:absolute; left:3%; height:100%; border-left:2px solid #0b132355; border-right:1px solid #fff3 }
+.cover>.picture { position:absolute; inset:0 }
+.cover>span:last-child { position:absolute; bottom:6%; left:9%; font-size:calc(28 * var(--u)); font-weight:700;
+  color:#fff; letter-spacing:.16em; text-shadow:0 2px 7px #000; background:#08112bd9; padding:.18em .35em }
+.vinyl { transform:translateX(18%); border-radius:50%;
+  background:radial-gradient(circle,#171421 0 2%,#f69c80 2.5% 22%,#222 23% 24%,transparent 24%),
+  repeating-radial-gradient(circle,#07081333 0 1px,#67657440 1.5px 2px,#0002 3px 4px),conic-gradient(#14151a,#52505c,#131420,#040713,#323241,#14151a) }
+.split main[data-tv-layout] > [data-tv-slot="aside"] { justify-content:center; justify-content:safe center }
+.kicker { color:var(--tv-accent); font-weight:600; letter-spacing:.16em }
+.split h2.tvl-title { font-size:calc(43 * var(--u)) }
+.meter { margin:var(--g) 0 }
+main[data-tv-layout] .row button.tv-button:not(.tile,.postcard,.tool) { padding:.6em .3em; flex:1; min-width:0 }
+.meter .tv-rail { height:calc(7 * var(--u)) }
+
+/* Six launchers double as working shortcuts to the other examples. */
+.grid { background-image:radial-gradient(ellipse at 5% 10%,#382347,transparent 76%) }
+button.tool { flex-direction:column; color:var(--tv-text); background:var(--tv-surface);
+  border-radius:var(--g); font-size:calc(22 * var(--u)); gap:var(--g) }
+.tool .picture { width:3em; height:3em; border-radius:30%; padding:.56em; color:#1b1734; background:#a5e9bd }
+.tool:nth-child(2) .picture { background:#ffab90 }
+.tool:nth-child(3) .picture { background:#88d4ff }
+.tool:nth-child(4) .picture { background:#cfb8ff }
+.tool:nth-child(5) .picture { background:#ffcf78 }
+.tool:nth-child(6) .picture { background:#c8ec85 }
+
+/* Each forecast is explicit sample data, never live weather. */
+.major { position:relative; isolation:isolate; overflow:hidden; border-radius:var(--tv-panel); display:flex;
+  flex-direction:column; align-items:flex-start; padding:1.35em; gap:var(--s); color:#102744 }
+.major .picture { position:absolute; inset:0; z-index:-2 }
+.major::before { content:""; position:absolute; inset:0; background:linear-gradient(#fffffff5,#ffffffda 38%,transparent 70%); z-index:-1 }
+.major h2 { font-size:var(--tvl-body) }
+.major .condition { padding:.35em .75em; border-radius:2em; background:#ffffffdb; font-size:var(--tvl-small); font-weight:700 }
+.dashboard .tv-card { display:flex; flex-direction:column; justify-content:center; align-items:flex-start }
+.dashboard .tv-heading { font-size:calc(32 * var(--u)) }
+.dashboard .tv-tag { margin-bottom:.7em }
+.dashboard .tv-navigation .tv-tab { padding:.4em .75em }
+
+/* A full-bleed panorama with safe-area overlays. */
+.night,.night::after { position:absolute; inset:0 }
+.night::after { content:""; background:linear-gradient(90deg,#03091fc9,transparent 68%),linear-gradient(0deg,#050a2299,transparent 35%) }
+.sky-caption { position:absolute; top:44%; transform:translateY(-50%); left:calc(var(--tvl-safe-x) + var(--tvl-ring)); right:var(--tvl-safe-x); color:#fff }
+.sky-caption h2 { font-size:calc(54 * var(--u)); letter-spacing:.08em }
+.sky-caption p { font-size:var(--tvl-body); margin-top:var(--g) }
+.immersive .back { background:#0b1323a6 }
+.sky-tag { color:#fff; font-size:var(--tvl-small) }
+
+/* Postcards use the native layout's horizontal snap and focus handling. */
+button.postcard { display:grid; grid-template-rows:minmax(0,1fr) auto auto; grid-template-columns:minmax(0,1fr);
+  text-align:left; padding:.62em .62em 1.05em; gap:.45em; border-radius:var(--g); background:var(--tv-surface); position:relative }
+.postcard .picture { border-radius:calc(var(--s) * 1.2); overflow:hidden }
+.postcard .serial { font-size:var(--tvl-small); color:var(--tv-muted); letter-spacing:.08em }
+.postcard strong { font-size:calc(24 * var(--u)) }
+.postcard strong,.postcard .serial { padding-left:.2em }
+.postcard[aria-pressed="true"]::after { content:"已收藏"; position:absolute; top:1.2em; right:1.2em; background:var(--tv-accent);
+  color:var(--tv-onAccent); padding:.32em .75em; border-radius:2em; font-size:var(--tvl-small) }
+
+.list .tv-list-item { padding:.5em 1em; gap:1.3em; border-radius:var(--s); flex-basis:calc((100% - 5 * var(--s)) / 6); scroll-snap-align:start }
+.list section[data-tv-slot="content"] { scroll-snap-type:y mandatory }
+.list time { font-weight:600; color:var(--tv-accent); font-variant-numeric:tabular-nums }
+.list .checkmark { color:transparent; display:block; width:1.45em; height:1.45em; border:2px solid var(--tv-muted); border-radius:50% }
+.list [aria-pressed="true"] .checkmark { color:var(--tv-onAccent); background:var(--tv-accent); border-color:var(--tv-accent) }
+.list [aria-pressed="true"] .tv-label { text-decoration:line-through; color:var(--tv-muted) }
+
+@media (max-width:699px), (orientation:portrait) {
+  .gallery main[data-tv-layout] > [data-tv-slot="content"] { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto }
+  .gallery main[data-tv-layout] > [data-tv-slot="actions"] { justify-content:center }
+  .gallery .tile { padding:.4em .6em; min-height:132px }
+  .gallery .mini { font-size:13px }
+  .tile-title { gap:.25em }
+  .tile-title .picture,.center header>.tvl-muted,.grid header>.tvl-muted,header>.sky-tag { display:none }
+  .gallery .tvl-title { font-size:21px }
+  header .tvl-title { font-size:23px }
+  .cover,.vinyl { width:min(68%,35vh) }
+  .major { min-height:170px }
+  .dashboard .tv-card { padding:.7em }
+  .dashboard .tv-heading { font-size:22px }
+  .sky-caption p { max-width:18em }
+}
+@media (prefers-reduced-motion:reduce) {
+  main[data-tv-layout] * { scroll-behavior:auto }
+}

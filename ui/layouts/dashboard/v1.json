@@ -1,0 +1,9 @@
+{
+  "id": "layout.dashboard",
+  "name": "数据仪表盘",
+  "version": 1,
+  "description": "主区分三列，第一张卡片跨两行展示关键值，适合天气、运动和统计看板。",
+  "requiredSlots": ["content"],
+  "optionalSlots": ["header", "actions"],
+  "focus": "只聚焦可操作项，按方向就近移动，纯数据卡保持静态。"
+}

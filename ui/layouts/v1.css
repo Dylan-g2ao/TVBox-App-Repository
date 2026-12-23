@@ -1,0 +1,119 @@
+/* TVBox layouts v1. One unit is 1 CSS px at 960 x 540, 2 at full HD. */
+html[data-tvbox-layout] {
+  --tvl-unit:clamp(.8px,min(.104166667vw,.185185185vh),4px);
+  --tvl-safe-x:max(5vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --tvl-safe-y:max(5vh,env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));
+  --tvl-gap:calc(16 * var(--tvl-unit));
+  --tvl-space:calc(8 * var(--tvl-unit));
+  --tvl-title:calc(32 * var(--tvl-unit));
+  --tvl-body:calc(18 * var(--tvl-unit));
+  --tvl-small:max(14px,calc(15 * var(--tvl-unit)));
+  --tvl-ring:calc(6 * var(--tvl-unit));
+}
+html[data-tvbox-layout] body { margin:0 }
+html[data-tvbox-layout]:not([data-tvbox-layout="immersive"]) body {
+  background-color:var(--tv-background,#0b1323);
+}
+main[data-tv-layout],main[data-tv-layout] * { box-sizing:border-box }
+main[data-tv-layout] {
+  /* Apply the same scale to nested TVUI components without changing their palette. */
+  --tv-title:var(--tvl-title); --tv-body:var(--tvl-body); --tv-small:var(--tvl-small);
+  position:relative; display:grid; width:100%; height:100vh;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"header" "content" "actions";
+  padding:var(--tvl-safe-y) var(--tvl-safe-x);
+  color:var(--tv-text,#f2f8ff);
+  font:400 var(--tvl-body)/1.4 "Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+main[data-tv-layout] :where(h1,h2,h3,p,figure,ul,ol) { margin:0 }
+main[data-tv-layout] :where(h1,.tvl-title) {
+  font-size:var(--tvl-title); font-weight:var(--tv-weight,600); line-height:1.2;
+}
+main[data-tv-layout] .tvl-value { font-size:calc(64 * var(--tvl-unit)); line-height:1.1; font-weight:var(--tv-weight,600) }
+main[data-tv-layout] .tvl-muted { color:var(--tv-muted,#afbfd8); font-size:var(--tvl-small) }
+main[data-tv-layout] :where(button,input,select,textarea) { font:inherit }
+main[data-tv-layout] :where(button,[role="button"],a[href]) {
+  min-height:max(40px,calc(44 * var(--tvl-unit)));
+}
+main[data-tv-layout] :where(button:not([data-ui]):not([class])) {
+  padding:var(--tvl-space) var(--tvl-gap); border:1px solid var(--tv-border,#314863);
+  border-radius:var(--tv-control,12px); background:var(--tv-raised,#1d304a); color:var(--tv-text,#f2f8ff);
+}
+main[data-tv-layout] :focus {
+  outline:calc(3 * var(--tvl-unit)) solid var(--tv-focus,#ffd27b);
+  outline-offset:calc(2 * var(--tvl-unit));
+}
+main[data-tv-layout] > [data-tv-slot] {
+  min-width:0; min-height:0; gap:var(--tvl-gap);
+}
+main[data-tv-layout] > [data-tv-slot] > * { min-width:0 }
+main[data-tv-layout] > [data-tv-slot="header"],
+main[data-tv-layout] > [data-tv-slot="actions"] {
+  display:flex; flex-wrap:wrap; align-items:center; padding-inline:var(--tvl-ring);
+}
+main[data-tv-layout] > [data-tv-slot="header"] {
+  grid-area:header; justify-content:space-between; margin-bottom:var(--tvl-gap);
+}
+main[data-tv-layout] > [data-tv-slot="actions"] {
+  grid-area:actions; justify-content:center; margin-top:var(--tvl-gap);
+}
+main[data-tv-layout] > [data-tv-slot="content"],
+main[data-tv-layout] > [data-tv-slot="aside"] {
+  display:flex; flex-direction:column; grid-area:content;
+  padding:var(--tvl-ring); overflow:auto; overscroll-behavior:contain;
+  scroll-padding:var(--tvl-ring); scrollbar-width:none;
+}
+main[data-tv-layout] > [data-tv-slot]::-webkit-scrollbar { display:none }
+main[data-tv-layout] > [data-tv-slot="content"] > *,
+main[data-tv-layout] > [data-tv-slot="aside"] > * { flex-shrink:0 }
+main[data-tv-layout] > [data-tv-slot="aside"] { grid-area:aside }
+main[data-tv-layout] > [data-tv-slot][hidden] { display:none!important }
+
+[data-tvbox-layout="center"] main[data-tv-layout] > [data-tv-slot="content"] {
+  align-items:center; justify-content:center; justify-content:safe center; text-align:center;
+}
+[data-tvbox-layout="center"] [data-tv-slot="content"] > * { max-width:100% }
+[data-tvbox-layout="split"] main[data-tv-layout] {
+  grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+  grid-template-areas:"header header" "content aside" "actions actions";
+  column-gap:var(--tvl-gap);
+}
+:is([data-tvbox-layout="grid"],[data-tvbox-layout="dashboard"]) main[data-tv-layout] > [data-tv-slot="content"] {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:minmax(auto,1fr);
+}
+[data-tvbox-layout="dashboard"] [data-tv-slot="content"] > :first-child { grid-row:span 2 }
+[data-tvbox-layout="list"] main[data-tv-layout] > [data-tv-slot="content"] { gap:var(--tvl-space) }
+[data-tvbox-layout="list"] [data-tv-slot="content"] > * {
+  min-height:calc(52 * var(--tvl-unit));
+}
+[data-tvbox-layout="carousel"] main[data-tv-layout] > [data-tv-slot="content"] {
+  display:grid; grid-auto-flow:column; grid-template-rows:minmax(0,1fr);
+  grid-auto-columns:calc((100% - 2 * var(--tvl-gap)) / 3);
+  overflow-y:hidden; scroll-snap-type:x mandatory;
+}
+[data-tvbox-layout="carousel"] [data-tv-slot="content"] > * { scroll-snap-align:start }
+
+/* The full-bleed surface remains transparent to a native camera feed. */
+[data-tvbox-layout="immersive"] main[data-tv-layout] > [data-tv-slot="content"] {
+  position:absolute; inset:0; grid-area:auto; display:block; padding:0; overflow:hidden;
+}
+[data-tvbox-layout="immersive"] [data-tv-slot="content"] > :is(canvas,video,img) {
+  display:block; width:100%; height:100%; object-fit:cover;
+}
+[data-tvbox-layout="immersive"] main[data-tv-layout] > :is([data-tv-slot="header"],[data-tv-slot="actions"]) {
+  position:relative; z-index:1;
+}
+@media (max-width:699px), (orientation:portrait) {
+  [data-tvbox-layout="split"] main[data-tv-layout] {
+    grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,3fr) minmax(0,2fr) auto;
+    grid-template-areas:"header" "content" "aside" "actions";
+  }
+  :is([data-tvbox-layout="grid"],[data-tvbox-layout="dashboard"]) main[data-tv-layout] > [data-tv-slot="content"] {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  [data-tvbox-layout="dashboard"] [data-tv-slot="content"] > :first-child { grid-row:auto; grid-column:1/-1 }
+  [data-tvbox-layout="carousel"] main[data-tv-layout] > [data-tv-slot="content"] { grid-auto-columns:85% }
+}

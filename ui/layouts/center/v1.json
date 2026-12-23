@@ -1,0 +1,9 @@
+{
+  "id": "layout.center",
+  "name": "中心聚焦",
+  "version": 1,
+  "description": "主区纵向居中，突出单个计时、时钟或呼吸提示，操作放在下方。",
+  "requiredSlots": ["content"],
+  "optionalSlots": ["header", "actions"],
+  "focus": "主要操作优先获得焦点，同排左右移动，跨排上下移动。"
+}

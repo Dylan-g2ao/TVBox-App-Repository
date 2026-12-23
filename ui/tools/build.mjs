@@ -10,9 +10,19 @@ const sources = {
   themes: ['midnight', 'minimal-light', 'nature', 'kids', 'neon'],
   components: ['button', 'card', 'dialog', 'progress', 'scoreboard', 'navigation',
     'list-item', 'switch', 'selector', 'toast'],
+  layouts: ['center', 'split', 'grid', 'dashboard', 'immersive', 'carousel', 'list'],
 };
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const record = value => value && typeof value === 'object' && !Array.isArray(value);
+const read = path => readFileSync(new URL(path, root), 'utf8').replace(/\r\n/g, '\n');
+const digest = raw => createHash('sha256').update(raw).digest('hex');
+
+function validateLayout({ description, requiredSlots, optionalSlots, focus }, slug) {
+  assert.deepEqual(requiredSlots, slug === 'split' ? ['content', 'aside'] : ['content'], 'requiredSlots');
+  assert.deepEqual(optionalSlots, ['header', 'actions'], 'optionalSlots');
+  assert(text(focus) && [...focus].length <= 45, 'focus');
+  assert([...description].length <= 55, 'description');
+}
 
 function luminance(hex) {
   const [r, g, b] = hex.slice(1).match(/../g).map(pair => {
@@ -89,15 +99,16 @@ for (const [kind, slugs] of Object.entries(sources)) {
     const path = `${kind}/${slug}/v1.json`;
     try {
       // The distribution repository stores these files as UTF-8 with LF.
-      const raw = readFileSync(new URL(path, root), 'utf8').replace(/\r\n/g, '\n');
+      const raw = read(path);
       const item = JSON.parse(raw);
       const { id, name, description, version } = item;
       assert.equal(id, `${kind.slice(0, -1)}.${slug}`);
       assert.equal(version, 1);
       assert(text(name) && text(description), 'missing name or description');
       if (kind === 'themes') validateTheme(item);
+      else if (kind === 'layouts') validateLayout(item, slug);
       else validateComponent(item);
-      const sha256 = createHash('sha256').update(raw).digest('hex');
+      const sha256 = digest(raw);
       catalog[kind].push({ id, name, description, version, path, sha256 });
       data[kind].push(item);
     } catch (error) {
@@ -118,7 +129,12 @@ function output(path, content) {
 
 const payload = JSON.stringify(data).replace(/[<>&\u2028\u2029]/g,
   c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+catalog.layoutRuntime = ['layouts/v1.css', 'layouts/v1.js'].map(path => {
+  const source = read(path);
+  assert(text(source) && !/<\/(?:script|style)/i.test(source), `Invalid inline layout asset ${path}`);
+  return { path, sha256: digest(source) };
+});
 catalog.extensions = [extension];
 output('catalog.json', JSON.stringify(catalog, null, 2) + '\n');
 output('preview/data.js', `window.TVBOX_UI_DATA = ${payload};\n`);
-console.log(`${check ? 'Verified' : 'Built'} ${data.themes.length} themes and ${data.components.length} components`);
+console.log(`${check ? 'Verified' : 'Built'} ${data.themes.length} themes, ${data.components.length} components, ${data.layouts.length} layouts`);

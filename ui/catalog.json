@@ -124,6 +124,74 @@
       "sha256": "040b69c71c81000ebcc0107c792779e999b523e37dabce6f9e5f6d81ca300c8a"
     }
   ],
+  "layouts": [
+    {
+      "id": "layout.center",
+      "name": "中心聚焦",
+      "description": "主区纵向居中，突出单个计时、时钟或呼吸提示，操作放在下方。",
+      "version": 1,
+      "path": "layouts/center/v1.json",
+      "sha256": "faf9eae5e60a233485253fe9971beeb0593b522f55bcd34efe14090aeb1870cb"
+    },
+    {
+      "id": "layout.split",
+      "name": "左右分栏",
+      "description": "左侧主内容占三份，右侧详情或操作占两份，适合音乐播放和图文介绍。",
+      "version": 1,
+      "path": "layouts/split/v1.json",
+      "sha256": "c0f816b020e893676d7813f032812967891bc42cf7f2c8f3cd02ea4b42057d6f"
+    },
+    {
+      "id": "layout.grid",
+      "name": "卡片网格",
+      "description": "主区每行三张等宽卡片，按行排放同级入口，适合工具箱和课程选择。",
+      "version": 1,
+      "path": "layouts/grid/v1.json",
+      "sha256": "c521f51bc3148d397fbcbe1cb7dc911665547c0476c7c8352e4c65787ba79c7e"
+    },
+    {
+      "id": "layout.dashboard",
+      "name": "数据仪表盘",
+      "description": "主区分三列，第一张卡片跨两行展示关键值，适合天气、运动和统计看板。",
+      "version": 1,
+      "path": "layouts/dashboard/v1.json",
+      "sha256": "4bca50ec8a6342e5049634686221cce9e3c8cdcdef7bac2833b742c29cf748d8"
+    },
+    {
+      "id": "layout.immersive",
+      "name": "全屏沉浸",
+      "description": "画布、图像或视频铺满主区，标题和操作浮在安全区内，适合游戏和全景展示。",
+      "version": 1,
+      "path": "layouts/immersive/v1.json",
+      "sha256": "be82b1158d5257a3e4d22435c7ddacbd8537d009a9997e86312e439c58320757"
+    },
+    {
+      "id": "layout.carousel",
+      "name": "横向轮播",
+      "description": "主区横排，同屏展示三项，按卡片吸附滚动，适合相册、影片和绘本。",
+      "version": 1,
+      "path": "layouts/carousel/v1.json",
+      "sha256": "ccb6c810beabed1c8d931299f22a977406572e3c411a3cab2ea7e50e7fcb991f"
+    },
+    {
+      "id": "layout.list",
+      "name": "信息列表",
+      "description": "主区按阅读顺序纵向排列，长内容在列表内滚动，适合日程、待办和设置。",
+      "version": 1,
+      "path": "layouts/list/v1.json",
+      "sha256": "51d7b41a3edc4e2223dfc8425c0273b76a98c7d1b89b374f82c5e75f40fad665"
+    }
+  ],
+  "layoutRuntime": [
+    {
+      "path": "layouts/v1.css",
+      "sha256": "f5f666f499fbfe420f626829ec75ffc6cbff6ba4668dccce91ceb3f14e5cb4ef"
+    },
+    {
+      "path": "layouts/v1.js",
+      "sha256": "a4b5af7d48b73f23edf70b60b2a4acb3edb4b273e06303aa5ab2a0739f62fdc9"
+    }
+  ],
   "extensions": [
     {
       "id": "board-game",
